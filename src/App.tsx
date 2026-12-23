@@ -8,7 +8,7 @@ import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { GrowthPartnerSection } from './components/GrowthPartnerSection';
 import { Header } from './components/Header';
-import { HeroSection } from './components/HeroSection';
+import { HeroSlider } from './components/HeroSlider';
 import { ImpactSection } from './components/ImpactSection';
 import { IndustriesSection } from './components/IndustriesSection';
 import { PortfolioSection } from './components/PortfolioSection';
@@ -33,7 +33,7 @@ export function App() {
       <Header onOpenContact={handleOpenContact} />
 
       <main id="main-content" tabIndex={-1}>
-        <HeroSection onOpenContact={handleOpenContact} />
+        <HeroSlider onOpenContact={handleOpenContact} />
         <CapabilitiesSection onOpenContact={handleOpenContact} />
         <ChallengesSection />
         <GrowthPartnerSection onOpenContact={handleOpenContact} />

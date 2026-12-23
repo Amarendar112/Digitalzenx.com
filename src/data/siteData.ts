@@ -214,24 +214,6 @@ export const PRIMARY_NAV_MENUS: MegaMenuConfig[] = [
     ],
   },
   {
-    id: 'resources',
-    label: 'Resources',
-    introTitle: 'Insights & FAQ',
-    introText:
-      'Practical perspectives on search evolution, engineering architecture, and AI automation readiness.',
-    introCtaLabel: 'Read FAQ',
-    introCtaHref: '#faq',
-    columns: [
-      {
-        heading: 'Knowledge Hub',
-        items: [
-          { label: 'Blog', description: 'Articles on SEO, GEO, engineering, and automation.', href: '#faq', badge: 'Soon' },
-          { label: 'Insights', description: 'Strategic guides for founders and growth leaders.', href: '#growth-partner' },
-        ],
-      },
-    ],
-  },
-  {
     id: 'company',
     label: 'Company',
     introTitle: 'About DigitalZenX',

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Search, X } from 'lucide-react';
 import { PRIMARY_NAV_MENUS, type MegaMenuConfig } from '../data/siteData';
 import { BrandLogo } from './BrandLogo';
 
@@ -22,7 +22,7 @@ export function Header({ onOpenContact }: HeaderProps) {
   );
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -124,12 +124,24 @@ export function Header({ onOpenContact }: HeaderProps) {
           </a>
 
           <nav className="desktop-nav" aria-label="Primary">
-            <a className="nav-link" href="#home" onClick={closeMegaMenu}>
+            <a className="nav-link nav-link--active" href="#home" onClick={closeMegaMenu}>
               Home
             </a>
 
             {PRIMARY_NAV_MENUS.map((menu) => {
               const isOpen = activeMenuId === menu.id;
+              if (menu.id === 'our-work') {
+                return (
+                  <a
+                    key={menu.id}
+                    className="nav-link"
+                    href="#portfolio"
+                    onClick={closeMegaMenu}
+                  >
+                    {menu.label}
+                  </a>
+                );
+              }
               return (
                 <div
                   key={menu.id}
@@ -152,16 +164,25 @@ export function Header({ onOpenContact }: HeaderProps) {
           </nav>
 
           <div className="header-actions">
+            <a
+              href="#faq"
+              className="header-search-btn"
+              aria-label="Jump to FAQ and information"
+              onClick={closeMegaMenu}
+            >
+              <Search size={19} strokeWidth={1.9} aria-hidden="true" />
+            </a>
+
             <button
               type="button"
-              className="btn btn-primary btn-sm header-cta"
+              className="btn-red-pill header-cta"
               onClick={() => {
                 closeMegaMenu();
-                onOpenContact('General Inquiry');
+                onOpenContact('Get in Touch');
               }}
             >
-              <span>Let&apos;s Talk</span>
-              <ArrowRight aria-hidden="true" />
+              <span>Get in Touch</span>
+              <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden="true" />
             </button>
 
             <button
@@ -308,14 +329,14 @@ export function Header({ onOpenContact }: HeaderProps) {
           <div className="mobile-drawer-cta">
             <button
               type="button"
-              className="btn btn-primary"
+              className="btn-red-pill"
               onClick={() => {
                 closeMobileDrawer();
-                onOpenContact('Project Consultation');
+                onOpenContact('Get in Touch');
               }}
             >
-              <span>Let&apos;s Talk</span>
-              <ArrowRight aria-hidden="true" />
+              <span>Get in Touch</span>
+              <ArrowUpRight size={16} strokeWidth={2.2} aria-hidden="true" />
             </button>
           </div>
         </div>
