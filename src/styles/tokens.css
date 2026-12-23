@@ -1,0 +1,61 @@
+:root {
+  /* Color Palette — Deep Navy, Black, White, Restrained Cobalt */
+  --bg-obsidian: #050811;
+  --bg-midnight: #081022;
+  --bg-navy: #070d1d;
+  --bg-dark-elevated: #0d162c;
+  --bg-dark-hover: #13203d;
+  --bg-footer: #03060c;
+
+  --bg-light: #ffffff;
+  --bg-light-subtle: #f4f7fb;
+  --bg-light-muted: #ebf0f7;
+
+  --ink-dark: #0b1220;
+  --ink-dark-secondary: #334155;
+  --ink-dark-muted: #475569;
+
+  --ink-light: #f8fafc;
+  --ink-light-secondary: #cbd5e1;
+  --ink-light-muted: #94a3b8;
+
+  --accent-light: #1d4ed8;
+  --accent-primary: #2563eb;
+  --accent-bright: #3b82f6;
+  --accent-soft: #60a5fa;
+  --accent-tint-light: rgba(37, 99, 235, 0.08);
+  --accent-tint-dark: rgba(59, 130, 246, 0.14);
+
+  --border-dark: rgba(255, 255, 255, 0.11);
+  --border-dark-strong: rgba(255, 255, 255, 0.22);
+  --border-light: #dfe6f0;
+  --border-light-strong: #c5d1e0;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Sizing & Layout */
+  --container-max: 1320px;
+  --container-pad: clamp(1.25rem, 3.5vw, 2.5rem);
+  --section-pad: clamp(4.5rem, 7.5vw, 7.25rem);
+  --header-height-initial: 84px;
+  --header-height-scrolled: 68px;
+
+  /* Architectural Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-mega: 0 28px 64px -16px rgba(2, 6, 18, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-card-light: 0 16px 40px -24px rgba(11, 18, 32, 0.18);
+  --shadow-dialog: 0 32px 80px -20px rgba(2, 6, 18, 0.72);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms;
+  --t-base: 300ms;
+  --t-slow: 520ms;
+}
