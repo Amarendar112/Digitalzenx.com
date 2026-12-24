@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AiSolutionsSection } from './components/AiSolutionsSection';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { ChallengesSection } from './components/ChallengesSection';
@@ -14,10 +14,37 @@ import { IndustriesSection } from './components/IndustriesSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { ProcessSection } from './components/ProcessSection';
 import { WhyChooseSection } from './components/WhyChooseSection';
+import {
+  resolveServiceTarget,
+  scrollToCapabilityCard,
+} from './utils/serviceNavigation';
 
 export function App() {
   const [contactOpen, setContactOpen] = useState(false);
   const [contactTopic, setContactTopic] = useState('General Inquiry');
+
+  useEffect(() => {
+    const syncFromHash = (behavior: ScrollBehavior) => {
+      const target = resolveServiceTarget(window.location.hash);
+      if (target) {
+        window.requestAnimationFrame(() => {
+          scrollToCapabilityCard(target.cardId, behavior);
+        });
+      }
+    };
+
+    if (resolveServiceTarget(window.location.hash)) {
+      syncFromHash('auto');
+    }
+
+    const onHashOrPop = () => syncFromHash('smooth');
+    window.addEventListener('hashchange', onHashOrPop);
+    window.addEventListener('popstate', onHashOrPop);
+    return () => {
+      window.removeEventListener('hashchange', onHashOrPop);
+      window.removeEventListener('popstate', onHashOrPop);
+    };
+  }, []);
 
   const handleOpenContact = (topic = 'General Inquiry') => {
     setContactTopic(topic);

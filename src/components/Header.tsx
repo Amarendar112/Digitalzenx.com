@@ -1,6 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Search, X } from 'lucide-react';
 import { PRIMARY_NAV_MENUS, type MegaMenuConfig } from '../data/siteData';
+import {
+  resolveServiceTarget,
+  scrollToCapabilityCard,
+} from '../utils/serviceNavigation';
 import { BrandLogo } from './BrandLogo';
 
 interface HeaderProps {
@@ -99,6 +103,39 @@ export function Header({ onOpenContact }: HeaderProps) {
 
   const handleMobileNavLink = () => {
     closeMobileDrawer();
+  };
+
+  const handleNavAnchorClick = (
+    event: ReactMouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    closeMegaMenu();
+    closeMobileDrawer();
+
+    if (!href.startsWith('#')) return;
+
+    const serviceTarget = resolveServiceTarget(href);
+    if (serviceTarget) {
+      event.preventDefault();
+      if (window.location.hash !== href) {
+        window.history.pushState(null, '', href);
+      }
+      window.requestAnimationFrame(() => {
+        scrollToCapabilityCard(serviceTarget.cardId, 'smooth', headerRef.current);
+      });
+      return;
+    }
+
+    const target = document.getElementById(href.slice(1));
+    if (!target) return;
+
+    event.preventDefault();
+    if (window.location.hash !== href) {
+      window.history.pushState(null, '', href);
+    }
+    window.requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   };
 
   return (
@@ -227,7 +264,7 @@ export function Header({ onOpenContact }: HeaderProps) {
                           <a
                             href={item.href}
                             className="mega-item-link"
-                            onClick={closeMegaMenu}
+                            onClick={(e) => handleNavAnchorClick(e, item.href)}
                           >
                             <span className="mega-item-head">
                               {item.label}
@@ -311,7 +348,10 @@ export function Header({ onOpenContact }: HeaderProps) {
                           <ul>
                             {col.items.map((item) => (
                               <li key={item.label}>
-                                <a href={item.href} onClick={handleMobileNavLink}>
+                                <a
+                                  href={item.href}
+                                  onClick={(e) => handleNavAnchorClick(e, item.href)}
+                                >
                                   {item.label}
                                 </a>
                               </li>

@@ -67,17 +67,17 @@ export const PRIMARY_NAV_MENUS: MegaMenuConfig[] = [
           {
             label: 'Digital Marketing',
             description: 'Full-funnel strategy built for qualified demand and measurable revenue.',
-            href: '#capabilities',
+            href: '#digital-marketing',
           },
           {
             label: 'SEO & GEO',
             description: 'Organic search visibility and AI search optimization for modern discovery.',
-            href: '#capabilities',
+            href: '#seo-geo',
           },
           {
             label: 'Performance Marketing',
             description: 'Disciplined Google Ads and Meta Ads acquisition frameworks.',
-            href: '#capabilities',
+            href: '#performance-marketing',
           },
         ],
       },
@@ -87,22 +87,22 @@ export const PRIMARY_NAV_MENUS: MegaMenuConfig[] = [
           {
             label: 'Software Development',
             description: 'Custom web applications, SaaS platforms, and scalable systems.',
-            href: '#capabilities',
+            href: '#software-development',
           },
           {
             label: 'Website Development',
             description: 'Fast, conversion-ready enterprise websites and e-commerce builds.',
-            href: '#capabilities',
+            href: '#website-development',
           },
           {
             label: 'AI & Automation',
             description: 'Intelligent workflows, AI agents, and operational orchestration.',
-            href: '#ai-solutions',
+            href: '#ai-automation',
           },
           {
             label: 'CRM Development',
             description: 'Tailored customer pipeline systems aligned to your sales process.',
-            href: '#ai-solutions',
+            href: '#crm-development',
           },
         ],
       },

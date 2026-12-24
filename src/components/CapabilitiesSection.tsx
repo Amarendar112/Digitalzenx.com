@@ -10,7 +10,19 @@ interface CapabilitiesSectionProps {
 
 export function CapabilitiesSection({ onOpenContact }: CapabilitiesSectionProps) {
   return (
-    <section id="capabilities" className="section section-light">
+    <section id="capabilities" className="section section-dark">
+      <div className="capabilities-bg" aria-hidden="true">
+        <img
+          src="/images/hero-bg-marketing.jpg"
+          alt=""
+          className="capabilities-bg-img"
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
+      </div>
+      <div className="capabilities-scrim" aria-hidden="true" />
+
       <div className="container">
         <MotionReveal>
           <div className="section-header section-header--split">
@@ -31,12 +43,9 @@ export function CapabilitiesSection({ onOpenContact }: CapabilitiesSectionProps)
         <div className="capabilities-grid">
           {CAPABILITIES.map((cap, idx) => {
             const Icon = CAPABILITY_ICONS[idx] ?? Cpu;
-            const isPrimary = idx === 0;
             return (
-              <MotionReveal key={cap.id} delay={idx * 80}>
-                <article
-                  className={`capability-card ${isPrimary ? 'capability-card--primary' : ''}`}
-                >
+              <MotionReveal key={cap.id} delay={idx * 80} className="capability-reveal">
+                <article id={cap.id} className="capability-card">
                   <div className="capability-meta">
                     <span className="capability-icon" aria-hidden="true">
                       <Icon size={20} strokeWidth={1.75} />
@@ -57,17 +66,14 @@ export function CapabilitiesSection({ onOpenContact }: CapabilitiesSectionProps)
                   {cap.ctaHref === '#contact' ? (
                     <button
                       type="button"
-                      className={`text-link ${isPrimary ? 'text-link--dark' : 'text-link--light'}`}
+                      className="text-link text-link--light"
                       onClick={() => onOpenContact(cap.title)}
                     >
                       <span>{cap.ctaLabel}</span>
                       <ArrowRight aria-hidden="true" />
                     </button>
                   ) : (
-                    <a
-                      href={cap.ctaHref}
-                      className={`text-link ${isPrimary ? 'text-link--dark' : 'text-link--light'}`}
-                    >
+                    <a href={cap.ctaHref} className="text-link text-link--light">
                       <span>{cap.ctaLabel}</span>
                       <ArrowRight aria-hidden="true" />
                     </a>
