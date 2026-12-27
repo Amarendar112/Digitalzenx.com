@@ -3,27 +3,31 @@ import { MotionReveal } from './MotionReveal';
 
 export function WhyChooseSection() {
   return (
-    <section id="why-digitalzenx" className="section section-light-subtle">
+    <section id="why-digitalzenx" className="section section-why-black" aria-labelledby="why-heading">
       <div className="container">
-        <div className="why-layout">
-          <div className="why-sticky">
+        <div className="why-layout why-layout--centered">
+          <div className="why-founder-col">
             <MotionReveal>
-              <p className="eyebrow">Why DigitalZenX</p>
-              <h2 className="section-title">
-                More Than an Agency. Your Technology Growth Partner.
-              </h2>
-              <p className="section-lead">
-                Businesses rarely fail from a shortage of tools—they stall when marketing,
-                software, and operations pull in different directions. DigitalZenX unites all three
-                under one accountable standard.
-              </p>
-
-              <div className="founder-card">
-                <p className="founder-eyebrow">Leadership</p>
-                <p className="founder-name">{BRAND_CONFIG.founder}</p>
-                <p className="founder-role">
-                  Founder · {BRAND_CONFIG.founderExperience}
-                </p>
+              <div className="founder-card founder-card--centered">
+                <h2 id="why-heading" className="visually-hidden">
+                  Why DigitalZenX — Meet Our Founder
+                </h2>
+                <div className="founder-media">
+                  <img
+                    src="/images/founder-yelender.jpg"
+                    alt={`${BRAND_CONFIG.founder}, Founder of ${BRAND_CONFIG.name}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="founder-meta">
+                  <div className="founder-netflix-heading">
+                    <span className="founder-netflix-top">MEET OUR</span>
+                    <span className="founder-netflix-main">FOUNDER</span>
+                    <span className="founder-netflix-bar" aria-hidden="true" />
+                  </div>
+                  <p className="founder-name">{BRAND_CONFIG.founder}</p>
+                </div>
               </div>
             </MotionReveal>
           </div>

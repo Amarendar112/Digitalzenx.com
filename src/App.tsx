@@ -62,7 +62,7 @@ export function App() {
       <main id="main-content" tabIndex={-1}>
         <HeroSlider onOpenContact={handleOpenContact} />
         <CapabilitiesSection onOpenContact={handleOpenContact} />
-        <ChallengesSection />
+        <ChallengesSection onOpenContact={handleOpenContact} />
         <GrowthPartnerSection onOpenContact={handleOpenContact} />
         <ProcessSection />
         <IndustriesSection onOpenContact={handleOpenContact} />
