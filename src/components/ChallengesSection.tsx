@@ -21,7 +21,19 @@ const ICON_MAP: Record<ChallengeItem['iconKey'], typeof Search> = {
 
 export function ChallengesSection() {
   return (
-    <section id="challenges" className="section section-light-subtle">
+    <section id="challenges" className="section section-dark">
+      <div className="challenges-bg" aria-hidden="true">
+        <img
+          src="/images/challenges-bg.jpg"
+          alt=""
+          className="challenges-bg-img"
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+        />
+      </div>
+      <div className="challenges-scrim" aria-hidden="true" />
+
       <div className="container">
         <MotionReveal>
           <div className="section-header section-header--split">
