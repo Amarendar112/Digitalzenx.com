@@ -1,5 +1,6 @@
-import { ArrowRight, Code2, Cpu, TrendingUp } from 'lucide-react';
+import { Code2, Cpu, TrendingUp } from 'lucide-react';
 import { CAPABILITIES } from '../data/siteData';
+import { CapabilityPillButton } from './CapabilityPillButton';
 import { MotionReveal } from './MotionReveal';
 
 const CAPABILITY_ICONS = [TrendingUp, Code2, Cpu];
@@ -63,21 +64,16 @@ export function CapabilitiesSection({ onOpenContact }: CapabilitiesSectionProps)
                     ))}
                   </ul>
 
-                  {cap.ctaHref === '#contact' ? (
-                    <button
-                      type="button"
-                      className="text-link text-link--light"
-                      onClick={() => onOpenContact(cap.title)}
-                    >
-                      <span>{cap.ctaLabel}</span>
-                      <ArrowRight aria-hidden="true" />
-                    </button>
-                  ) : (
-                    <a href={cap.ctaHref} className="text-link text-link--light">
-                      <span>{cap.ctaLabel}</span>
-                      <ArrowRight aria-hidden="true" />
-                    </a>
-                  )}
+                  <CapabilityPillButton
+                    label={cap.ctaLabel}
+                    icon={Icon}
+                    href={cap.ctaHref}
+                    onClick={
+                      cap.ctaHref === '#contact'
+                        ? () => onOpenContact(cap.title)
+                        : undefined
+                    }
+                  />
                 </article>
               </MotionReveal>
             );
