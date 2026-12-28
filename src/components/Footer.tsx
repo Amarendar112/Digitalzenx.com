@@ -46,7 +46,7 @@ export function Footer({ onOpenContact }: FooterProps) {
           <div className="footer-col">
             <h3>Company</h3>
             <ul className="footer-links">
-              <li><a href="#why-digitalzenx">About Us</a></li>
+              <li><a href="#about">About Us</a></li>
               <li><a href="#portfolio">Our Work</a></li>
               <li><a href="#industries">Industries</a></li>
               <li>

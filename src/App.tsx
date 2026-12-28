@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AboutCompanySection } from './components/AboutCompanySection';
 import { AiSolutionsSection } from './components/AiSolutionsSection';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { ChallengesSection } from './components/ChallengesSection';
@@ -68,6 +69,7 @@ export function App() {
         <IndustriesSection onOpenContact={handleOpenContact} />
         <AiSolutionsSection onOpenContact={handleOpenContact} />
         <ImpactSection />
+        <AboutCompanySection onOpenContact={handleOpenContact} />
         <WhyChooseSection />
         <PortfolioSection onOpenContact={handleOpenContact} />
         <FaqSection onOpenContact={handleOpenContact} />

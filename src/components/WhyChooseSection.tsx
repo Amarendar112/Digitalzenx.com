@@ -27,6 +27,22 @@ export function WhyChooseSection() {
                     <span className="founder-netflix-bar" aria-hidden="true" />
                   </div>
                   <p className="founder-name">{BRAND_CONFIG.founder}</p>
+                  <p className="founder-bio">
+                    Yelender Jalthari founded DigitalZenX to help businesses build a powerful
+                    digital presence through innovative solutions. With expertise in SEO, GEO,
+                    AI-driven marketing, content strategy, social media, Google Ads, and Meta Ads,
+                    he leads DigitalZenX with a focus on emerging digital trends, innovative
+                    strategies, and measurable business growth.
+                  </p>
+                  <ul className="founder-expertise" aria-label="Founder areas of expertise">
+                    <li>SEO</li>
+                    <li>GEO</li>
+                    <li>AI Marketing</li>
+                    <li>Content Strategy</li>
+                    <li>Social Media</li>
+                    <li>Google Ads</li>
+                    <li>Meta Ads</li>
+                  </ul>
                 </div>
               </div>
             </MotionReveal>

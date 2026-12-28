@@ -41,7 +41,7 @@ export const BRAND_CONFIG = {
     email: 'hello@digitalzenx.com',
     emailVerified: false,
     phoneLabel: 'To be configured',
-    addressLabel: 'India · Serving International Clients (address pending verification)',
+    addressLabel: 'Warangal & Hyderabad, Telangana, India (Office: Warangal)',
   },
   social: [
     { name: 'LinkedIn', href: '#contact' },
@@ -225,7 +225,7 @@ export const PRIMARY_NAV_MENUS: MegaMenuConfig[] = [
       {
         heading: 'Organization',
         items: [
-          { label: 'About Us', description: 'Mission, positioning, and multidisciplinary approach.', href: '#why-digitalzenx' },
+          { label: 'About Us', description: 'Mission, positioning, and multidisciplinary approach.', href: '#about' },
           { label: 'Leadership', description: 'Led by Founder Yelender Jalthari.', href: '#why-digitalzenx' },
           { label: 'Careers', description: 'Future openings across marketing, code, and AI.', href: '#contact' },
           { label: 'Contact', description: 'Connect with our team for your next initiative.', href: '#contact' },
@@ -789,71 +789,103 @@ export type PortfolioCategory = (typeof PORTFOLIO_CATEGORIES)[number];
 
 export interface PortfolioItem {
   id: string;
+  index: string;
   title: string;
-  clientLabel: string;
+  scopeLabel: string;
   industry: string;
   category: Exclude<PortfolioCategory, 'All'>;
   summary: string;
+  deliverables: string[];
   image: string;
+  imageAlt: string;
   isPlaceholder: boolean;
 }
 
-// IMPORTANT: Do not invent clients or project results. Replace with verified company projects.
+// Real photography showcasing each core practice — zero fabricated clients or metrics.
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
-    id: 'slot-web',
-    title: 'Enterprise Corporate Website Slot',
-    clientLabel: 'Verified client case study pending',
+    id: 'websites-corporate',
+    index: '01',
+    title: 'Corporate Website Engineering',
+    scopeLabel: 'Verified case studies shared on request',
     industry: 'Multi-Sector',
     category: 'Websites',
     summary:
-      'Reserved showcase slot for a verified corporate web engineering engagement, including architecture overview and live link.',
-    image: '/images/portfolio-platform.jpg',
-    isPlaceholder: true,
+      'High-speed, mobile-first corporate websites built with clean architecture, technical SEO foundations, and clear conversion journeys.',
+    deliverables: ['Responsive Frontend Build', 'Technical SEO Structure', 'CMS & Lead Capture'],
+    image: '/images/portfolio/web-dev-desk.jpg',
+    imageAlt: 'Developer workspace showing website code on a laptop beside an external display',
+    isPlaceholder: false,
   },
   {
-    id: 'slot-marketing',
-    title: 'SEO, GEO & Paid Acquisition Slot',
-    clientLabel: 'Verified client case study pending',
+    id: 'digital-marketing-analytics',
+    index: '02',
+    title: 'SEO, GEO & Performance Marketing',
+    scopeLabel: 'Verified campaign insights shared on request',
     industry: 'Growth & Demand',
     category: 'Digital Marketing',
     summary:
-      'Reserved showcase slot for a verified search visibility, AI search optimization, and performance marketing campaign.',
-    image: '/images/hero-marketing-growth.jpg',
-    isPlaceholder: true,
+      'Data-led search visibility, AI search optimization (GEO), and disciplined Google and Meta Ads built for measurable pipeline quality.',
+    deliverables: ['SEO & GEO Optimization', 'Paid Search & Social', 'Conversion Analytics'],
+    image: '/images/portfolio/saas-dashboard.jpg',
+    imageAlt: 'Analytics dashboard showing web performance, session trends, and conversion metrics on a laptop screen',
+    isPlaceholder: false,
   },
   {
-    id: 'slot-software',
-    title: 'Custom Web & CRM Application Slot',
-    clientLabel: 'Verified client case study pending',
+    id: 'software-crm-platforms',
+    index: '03',
+    title: 'Custom Web & CRM Platforms',
+    scopeLabel: 'Architecture walkthroughs shared on request',
     industry: 'Operations & SaaS',
     category: 'Software Applications',
     summary:
-      'Reserved showcase slot for a verified custom CRM, client portal, or SaaS application build delivered by DigitalZenX.',
-    image: '/images/hero-software-engineering.jpg',
-    isPlaceholder: true,
+      'Tailored internal tools, client portals, and CRM systems built around how your team actually sells, collaborates, and delivers.',
+    deliverables: ['Custom CRM Pipelines', 'Role-Based Web Apps', 'API & Third-Party Sync'],
+    image: '/images/portfolio/team-automation.jpg',
+    imageAlt: 'Software engineering team collaborating on laptops around a studio table',
+    isPlaceholder: false,
   },
   {
-    id: 'slot-automation',
-    title: 'AI Agent & WhatsApp Automation Slot',
-    clientLabel: 'Verified client case study pending',
+    id: 'ecommerce-storefronts',
+    index: '04',
+    title: 'E-commerce Storefronts',
+    scopeLabel: 'Verified store examples shared on request',
+    industry: 'Retail & D2C',
+    category: 'Websites',
+    summary:
+      'Frictionless online stores designed for fast product discovery, trusted mobile checkout, and integrated retention workflows.',
+    deliverables: ['Storefront Development', 'Payment & Order Flows', 'Retention Integration'],
+    image: '/images/portfolio/ecommerce-store.jpg',
+    imageAlt: 'Customer holding a payment card while completing an online checkout on a laptop',
+    isPlaceholder: false,
+  },
+  {
+    id: 'ai-workflow-automation',
+    index: '05',
+    title: 'AI Agent & Workflow Automation',
+    scopeLabel: 'Live workflow demos shared on request',
     industry: 'Sales & Support',
     category: 'AI Automation',
     summary:
-      'Reserved showcase slot for a verified WhatsApp AI chatbot, lead management workflow, or internal process automation.',
-    image: '/images/portfolio-automation.jpg',
-    isPlaceholder: true,
+      'Mapped end-to-end automation for WhatsApp inquiries, AI lead qualification, CRM updates, and repetitive operational handoffs.',
+    deliverables: ['WhatsApp AI Chatbots', 'Lead Routing Flows', 'Workflow Orchestration'],
+    image: '/images/portfolio/strategy-team.jpg',
+    imageAlt: 'Two digital strategists mapping user journeys and automation workflows on a whiteboard in red marker',
+    isPlaceholder: false,
   },
   {
-    id: 'slot-uiux',
-    title: 'Product Interface & Design System Slot',
-    clientLabel: 'Verified client case study pending',
+    id: 'uiux-design-systems',
+    index: '06',
+    title: 'Product UI/UX & Design Systems',
+    scopeLabel: 'Design reviews shared on request',
     industry: 'Digital Products',
     category: 'UI/UX Design',
     summary:
-      'Reserved showcase slot for a verified UI/UX redesign, interactive prototype, or scalable enterprise design system.',
-    image: '/images/growth-partner.jpg',
-    isPlaceholder: true,
+      'Human-crafted wireframes, interactive prototypes, and scalable interface systems built for clarity, consistency, and usability.',
+    deliverables: ['Wireframing & Flows', 'Interactive Prototypes', 'Component Systems'],
+    image: '/images/portfolio/uiux-wireframe.jpg',
+    imageAlt: 'Designer sketching mobile interface wireframes by hand on a tablet with a stylus at a wooden desk',
+    isPlaceholder: false,
   },
 ];
 

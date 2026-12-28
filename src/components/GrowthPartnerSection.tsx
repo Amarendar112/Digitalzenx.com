@@ -17,18 +17,17 @@ interface ClientLogoItem {
 }
 
 const CLIENT_LOGOS: ClientLogoItem[] = [
-  { id: 'unigm', name: 'University of Greater Manchester', logo: '/images/clients/unigm.png', scale: 1.02 },
+  { id: 'winc-online', name: 'Western International College Online', logo: '/images/clients/winc-online.png', scale: 1.06 },
   { id: 'chefworks', name: 'ChefWorks', logo: '/images/clients/cw.webp', scale: 1.04 },
   { id: 'eazy-clinics', name: 'Eazy Clinics', logo: '/images/clients/client-untitled.png', scale: 1.08 },
   { id: 'hear-again', name: 'Hear Again', logo: '/images/clients/client-download.webp', scale: 1.08 },
-  { id: 'sitas', name: "Sita's Signature", logo: '/images/clients/sitas.png', scale: 0.94 },
+  { id: 'sitas', name: "Sita's Signature", logo: '/images/clients/sitas-updated.png', scale: 1.06 },
   { id: 'ebike', name: 'The E-Bike Store', logo: '/images/clients/ebike.png', scale: 1.12 },
   { id: 'partner-mark', name: 'Client Partner', logo: '/images/clients/group-2293.svg', scale: 1.06 },
   { id: 'st-marys', name: "St. Mary's Public School", logo: '/images/clients/logo-1.png', scale: 1.04 },
   { id: 'ignis', name: 'Ignis', logo: '/images/clients/ignis.avif', scale: 1.0 },
   { id: 'skinthetic', name: 'Skinthetic', logo: '/images/clients/client-partner.jpg', scale: 1.02 },
   { id: 'smw-bosch', name: 'SMW Bosch', logo: '/images/clients/smw-bosch-clean.png', scale: 0.92 },
-  { id: 'bosch-service', name: 'Bosch Service', logo: '/images/clients/bosch-service.png', scale: 0.94 },
   { id: 'aditi', name: 'Aditi Hearing Solutions', logo: '/images/clients/aditi.png', scale: 1.04 },
 ];
 
