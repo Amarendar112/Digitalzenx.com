@@ -3272,21 +3272,77 @@ ol {
 }
 
 .about-quote {
+  position: relative;
   margin: 2rem 0 2.15rem;
-  padding: 1.15rem 1.4rem 1.15rem 1.5rem;
-  border-left: 3px solid #e50920;
-  border-radius: 0 8px 8px 0;
-  background: linear-gradient(90deg, rgba(229, 9, 32, 0.1) 0%, rgba(15, 23, 42, 0.35) 100%);
   max-width: 60ch;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
 }
 
-.about-quote p {
+.about-quote-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: #e50920;
+  box-shadow: 0 0 14px rgba(229, 9, 32, 0.55);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+
+.about-quote-track {
+  position: relative;
+  padding: 1.15rem 1.4rem 1.15rem 1.5rem;
+  border-radius: 0 8px 8px 0;
+  background: linear-gradient(90deg, rgba(229, 9, 32, 0.14) 0%, rgba(15, 23, 42, 0.42) 100%);
+  clip-path: inset(0 100% 0 0 round 0 8px 8px 0);
+  opacity: 0.25;
+  transform: translateX(-14px);
+  will-change: clip-path, transform, opacity;
+  transition:
+    clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+    opacity 0.55s ease 0.16s;
+}
+
+.about-quote-track p {
   font-family: var(--font-display);
   font-size: clamp(1.06rem, 1.5vw, 1.24rem);
   font-weight: 600;
   line-height: 1.48;
   letter-spacing: -0.015em;
   color: #ffffff;
+}
+
+/* Active rolling reveal from left red bar outward */
+.about-quote.is-rolled .about-quote-bar {
+  transform: scaleY(1);
+}
+
+.about-quote.is-rolled .about-quote-track {
+  clip-path: inset(0 0% 0 0 round 0 8px 8px 0);
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-quote-bar {
+    transform: scaleY(1);
+    transition: none;
+  }
+
+  .about-quote-track {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .about-actions {
@@ -5103,5 +5159,618 @@ ol {
   .cta-actions {
     flex-direction: column;
     align-items: stretch;
+  }
+}
+
+/* DigitalZenX AI Assistant Chat Widget — Frosted Navy-Slate Glass & Crimson Accent */
+.zenx-chat-root {
+  position: fixed;
+  right: clamp(1rem, 2.2vw, 1.75rem);
+  bottom: clamp(1rem, 2.2vw, 1.75rem);
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.85rem;
+}
+
+.zenx-chat-launcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 52px;
+  padding: 0 1.25rem 0 0.6rem;
+  border-radius: 999px;
+  border: 1px solid #ff2e43;
+  background: linear-gradient(135deg, #ef232a 0%, #c81018 100%);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow:
+    0 14px 34px -8px rgba(229, 9, 32, 0.7),
+    0 0 24px rgba(229, 9, 32, 0.36);
+  transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), filter 200ms;
+}
+
+.zenx-chat-launcher:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow:
+    0 18px 40px -8px rgba(229, 9, 32, 0.8),
+    0 0 30px rgba(229, 9, 32, 0.48);
+}
+
+.zenx-chat-launcher.is-open {
+  width: 52px;
+  padding: 0;
+  justify-content: center;
+  border-color: rgba(148, 163, 184, 0.34);
+  background: rgba(10, 18, 36, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 14px 32px rgba(2, 6, 18, 0.7);
+}
+
+.zenx-chat-launcher.is-pulsing::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 46, 67, 0.65);
+  animation: zenxPulseRing 2.6s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes zenxPulseRing {
+  0% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+}
+
+.zenx-launcher-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+
+.zenx-launcher-label {
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.zenx-chat-panel {
+  width: min(392px, calc(100vw - 2rem));
+  height: min(580px, calc(100dvh - 6.75rem));
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: rgba(8, 15, 31, 0.94);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  color: #f8fafc;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 32px 72px -18px rgba(0, 0, 0, 0.88);
+  overflow: hidden;
+  transform-origin: bottom right;
+  animation: zenxPanelIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes zenxPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.zenx-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1rem 0.9rem 1.1rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  background: linear-gradient(180deg, rgba(15, 26, 52, 0.85) 0%, rgba(10, 18, 36, 0.6) 100%);
+}
+
+.zenx-chat-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.zenx-chat-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+  background: linear-gradient(135deg, #e50920 0%, #9f0b18 100%);
+  border: 1px solid rgba(255, 100, 114, 0.45);
+  box-shadow: 0 0 18px rgba(229, 9, 32, 0.35);
+}
+
+.zenx-chat-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.zenx-chat-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.72rem;
+  color: #93c5fd;
+  margin-top: 0.12rem;
+}
+
+.zenx-chat-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+}
+
+.zenx-chat-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.zenx-chat-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 160ms, color 160ms, border-color 160ms;
+}
+
+.zenx-chat-icon-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(148, 163, 184, 0.36);
+}
+
+.zenx-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+
+.zenx-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 88%;
+  gap: 0.45rem;
+}
+
+.zenx-msg--assistant {
+  align-self: flex-start;
+}
+
+.zenx-msg--user {
+  align-self: flex-end;
+}
+
+.zenx-msg-bubble {
+  padding: 0.72rem 0.92rem;
+  border-radius: 12px;
+  font-size: 0.87rem;
+  line-height: 1.56;
+  white-space: pre-line;
+  word-wrap: break-word;
+}
+
+.zenx-md {
+  display: grid;
+  gap: 0.5rem;
+  white-space: normal;
+}
+
+.zenx-md h4 {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 0.25rem;
+}
+
+.zenx-md p {
+  margin: 0;
+}
+
+.zenx-md ul,
+.zenx-md ol {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.zenx-md ul {
+  list-style: disc;
+}
+
+.zenx-md ol {
+  list-style: decimal;
+}
+
+.zenx-md strong {
+  color: #ffffff;
+  font-weight: 650;
+}
+
+.zenx-md-link {
+  color: #7eb0ff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.zenx-md-link:hover {
+  color: #ffffff;
+}
+
+.zenx-msg--assistant .zenx-msg-bubble {
+  background: rgba(19, 32, 60, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #e2e8f0;
+  border-top-left-radius: 4px;
+}
+
+.zenx-msg--user .zenx-msg-bubble {
+  background: linear-gradient(135deg, #e50920 0%, #bf0e1d 100%);
+  border: 1px solid rgba(255, 92, 108, 0.4);
+  color: #ffffff;
+  border-top-right-radius: 4px;
+  box-shadow: 0 8px 18px -10px rgba(229, 9, 32, 0.65);
+}
+
+.zenx-msg-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.zenx-msg-link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.32rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(126, 176, 255, 0.36);
+  background: rgba(37, 99, 235, 0.14);
+  color: #bfdbfe;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms, border-color 160ms, color 160ms;
+}
+
+.zenx-msg-link-chip:hover {
+  background: #e50920;
+  border-color: #ff2e43;
+  color: #ffffff;
+}
+
+.zenx-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.85rem 1rem;
+}
+
+.zenx-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7eb0ff;
+  animation: zenxBounce 1.2s ease-in-out infinite;
+}
+
+.zenx-typing span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.zenx-typing span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes zenxBounce {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.zenx-starters {
+  margin-top: 0.25rem;
+}
+
+.zenx-starters-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 0.5rem;
+}
+
+.zenx-starters-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.zenx-starter-btn {
+  padding: 0.42rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.65);
+  color: #d6e1f2;
+  font-size: 0.77rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms, background-color 160ms, color 160ms;
+}
+
+.zenx-starter-btn:hover {
+  border-color: rgba(96, 165, 250, 0.58);
+  background: rgba(30, 58, 138, 0.36);
+  color: #ffffff;
+}
+
+.zenx-voice-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.95rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.85);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.zenx-voice-bar.is-listening {
+  border-top-color: rgba(255, 46, 67, 0.45);
+  background: rgba(229, 9, 32, 0.14);
+  color: #fecaca;
+}
+
+.zenx-voice-waves {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 12px;
+}
+
+.zenx-voice-waves span {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  background: #ff4757;
+  animation: zenxWave 0.9s ease-in-out infinite;
+}
+
+.zenx-voice-waves span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.zenx-voice-waves span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes zenxWave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.zenx-chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.75rem 0.85rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(5, 10, 22, 0.85);
+}
+
+.zenx-chat-mic {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  color: #d6e1f2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    background-color 180ms,
+    border-color 180ms,
+    color 180ms,
+    box-shadow 180ms;
+}
+
+.zenx-chat-mic:hover:not(:disabled) {
+  color: #ffffff;
+  border-color: rgba(126, 176, 255, 0.65);
+  background: rgba(30, 58, 138, 0.38);
+}
+
+.zenx-chat-mic.is-recording {
+  border-color: #ff2e43;
+  background: #e50920;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(229, 9, 32, 0.65);
+  animation: zenxMicPulse 1.3s ease-in-out infinite;
+}
+
+@keyframes zenxMicPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 9, 32, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(229, 9, 32, 0);
+  }
+}
+
+.zenx-chat-mic:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.zenx-chat-form textarea {
+  flex: 1;
+  min-height: 40px;
+  max-height: 92px;
+  resize: none;
+  padding: 0.58rem 0.82rem;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  transition: border-color 160ms;
+}
+
+.zenx-chat-form textarea::placeholder {
+  color: #64748b;
+}
+
+.zenx-chat-form textarea:focus {
+  outline: none;
+  border-color: rgba(96, 165, 250, 0.65);
+}
+
+.zenx-chat-send {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid #ff2e43;
+  background: #e50920;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: filter 160ms, opacity 160ms, transform 160ms;
+}
+
+.zenx-chat-send:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.zenx-chat-send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: rgba(148, 163, 184, 0.22);
+  background: rgba(30, 41, 59, 0.7);
+}
+
+.zenx-chat-footnote {
+  padding: 0.45rem 0.85rem 0.65rem;
+  background: rgba(5, 10, 22, 0.85);
+  font-size: 0.7rem;
+  color: #64748b;
+  text-align: center;
+}
+
+.zenx-chat-footnote button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #93c5fd;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.zenx-chat-footnote button:hover {
+  color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zenx-chat-launcher.is-pulsing::before,
+  .zenx-chat-panel,
+  .zenx-typing span,
+  .zenx-voice-waves span,
+  .zenx-chat-mic.is-recording {
+    animation: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .zenx-chat-root {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    align-items: flex-end;
+  }
+
+  .zenx-chat-panel {
+    width: 100%;
+    height: min(76dvh, 560px);
   }
 }

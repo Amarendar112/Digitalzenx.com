@@ -208,7 +208,7 @@ export const PRIMARY_NAV_MENUS: MegaMenuConfig[] = [
         items: [
           { label: 'Portfolio', description: 'Selected website, software, and automation builds.', href: '#portfolio' },
           { label: 'Case Studies', description: 'Verified problem-to-solution breakdowns.', href: '#portfolio' },
-          { label: 'Client Success Stories', description: 'Verified outcomes published as engagements complete.', href: '#impact' },
+          { label: 'Client Success Stories', description: 'Verified outcomes published as engagements complete.', href: '#portfolio' },
         ],
       },
     ],

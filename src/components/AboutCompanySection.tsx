@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, Globe2, MapPin } from 'lucide-react';
 import { MotionReveal } from './MotionReveal';
 
@@ -25,6 +26,36 @@ const FOOTPRINT_ITEMS = [
 ];
 
 export function AboutCompanySection({ onOpenContact }: AboutCompanySectionProps) {
+  const quoteRef = useRef<HTMLQuoteElement>(null);
+  const [quoteActive, setQuoteActive] = useState(false);
+
+  useEffect(() => {
+    const el = quoteRef.current;
+    if (!el) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setQuoteActive(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setQuoteActive(true);
+          } else {
+            // Reset when scrolled away so it rolls out cleanly again when reopened
+            setQuoteActive(false);
+          }
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="about"
@@ -83,11 +114,17 @@ export function AboutCompanySection({ onOpenContact }: AboutCompanySectionProps)
               </p>
             </div>
 
-            <blockquote className="about-quote">
-              <p>
-                &ldquo;We don&apos;t just focus on numbers; we turn them into strategies that move
-                businesses forward.&rdquo;
-              </p>
+            <blockquote
+              ref={quoteRef}
+              className={`about-quote${quoteActive ? ' is-rolled' : ''}`}
+            >
+              <span className="about-quote-bar" aria-hidden="true" />
+              <div className="about-quote-track">
+                <p>
+                  &ldquo;We don&apos;t just focus on numbers; we turn them into strategies that move
+                  businesses forward.&rdquo;
+                </p>
+              </div>
             </blockquote>
 
             <div className="about-actions">

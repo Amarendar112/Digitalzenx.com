@@ -3,6 +3,7 @@ import { AboutCompanySection } from './components/AboutCompanySection';
 import { AiSolutionsSection } from './components/AiSolutionsSection';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { ChallengesSection } from './components/ChallengesSection';
+import { ChatWidget } from './components/ChatWidget';
 import { ContactDialog } from './components/ContactDialog';
 import { CtaSection } from './components/CtaSection';
 import { FaqSection } from './components/FaqSection';
@@ -10,7 +11,6 @@ import { Footer } from './components/Footer';
 import { GrowthPartnerSection } from './components/GrowthPartnerSection';
 import { Header } from './components/Header';
 import { HeroSlider } from './components/HeroSlider';
-import { ImpactSection } from './components/ImpactSection';
 import { IndustriesSection } from './components/IndustriesSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { ProcessSection } from './components/ProcessSection';
@@ -68,7 +68,6 @@ export function App() {
         <ProcessSection />
         <IndustriesSection onOpenContact={handleOpenContact} />
         <AiSolutionsSection onOpenContact={handleOpenContact} />
-        <ImpactSection />
         <AboutCompanySection onOpenContact={handleOpenContact} />
         <WhyChooseSection />
         <PortfolioSection onOpenContact={handleOpenContact} />
@@ -83,6 +82,8 @@ export function App() {
         topic={contactTopic}
         onClose={() => setContactOpen(false)}
       />
+
+      <ChatWidget onOpenContact={handleOpenContact} />
     </>
   );
 }
