@@ -11,6 +11,11 @@
   },
   "vars": {
     "GEMINI_MODEL": "gemini-3-flash-preview",
+    "GEMINI_SEARCH_MODEL": "gemini-3-flash-preview",
+    "SEARCH_RATE_LIMIT_PER_MINUTE": "12",
+    "DAILY_SEARCH_LIMIT": "500",
+    "MONTHLY_SEARCH_LIMIT": "10000",
+    "USAGE_ALERT_THRESHOLD_PCT": "80",
     "GROQ_MODEL": "openai/gpt-oss-20b",
     "OPENROUTER_MODEL": "openrouter/free",
     "ALLOWED_ORIGINS": "https://digitalzenx.com,https://www.digitalzenx.com,http://localhost:5173,http://127.0.0.1:5173"

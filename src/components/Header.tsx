@@ -9,9 +9,17 @@ import { BrandLogo } from './BrandLogo';
 
 interface HeaderProps {
   onOpenContact: (topic?: string) => void;
+  currentRoute?: 'home' | 'ai-search';
+  onNavigateAiSearch?: () => void;
+  onNavigateHome?: (hash?: string) => void;
 }
 
-export function Header({ onOpenContact }: HeaderProps) {
+export function Header({
+  onOpenContact,
+  currentRoute = 'home',
+  onNavigateAiSearch,
+  onNavigateHome,
+}: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [pinnedMenuId, setPinnedMenuId] = useState<string | null>(null);
@@ -101,8 +109,22 @@ export function Header({ onOpenContact }: HeaderProps) {
     drawerRef.current?.close();
   };
 
-  const handleMobileNavLink = () => {
+  const goHomeHash = (event: ReactMouseEvent<HTMLAnchorElement>, hash: string) => {
+    closeMegaMenu();
     closeMobileDrawer();
+    if (currentRoute === 'ai-search' && onNavigateHome) {
+      event.preventDefault();
+      onNavigateHome(hash);
+    }
+  };
+
+  const handleOpenAiSearchPage = (event: ReactMouseEvent<HTMLAnchorElement>) => {
+    closeMegaMenu();
+    closeMobileDrawer();
+    if (onNavigateAiSearch) {
+      event.preventDefault();
+      onNavigateAiSearch();
+    }
   };
 
   const handleNavAnchorClick = (
@@ -113,6 +135,12 @@ export function Header({ onOpenContact }: HeaderProps) {
     closeMobileDrawer();
 
     if (!href.startsWith('#')) return;
+
+    if (currentRoute === 'ai-search' && onNavigateHome) {
+      event.preventDefault();
+      onNavigateHome(href);
+      return;
+    }
 
     const serviceTarget = resolveServiceTarget(href);
     if (serviceTarget) {
@@ -156,13 +184,25 @@ export function Header({ onOpenContact }: HeaderProps) {
         }}
       >
         <div className="header-inner">
-          <a href="#home" aria-label="DigitalZenX Home" onClick={closeMegaMenu}>
+          <a href="#home" aria-label="DigitalZenX Home" onClick={(e) => goHomeHash(e, '#home')}>
             <BrandLogo />
           </a>
 
           <nav className="desktop-nav" aria-label="Primary">
-            <a className="nav-link nav-link--active" href="#home" onClick={closeMegaMenu}>
+            <a
+              className={`nav-link${currentRoute === 'home' ? ' nav-link--active' : ''}`}
+              href="#home"
+              onClick={(e) => goHomeHash(e, '#home')}
+            >
               Home
+            </a>
+
+            <a
+              className={`nav-link${currentRoute === 'ai-search' ? ' nav-link--active' : ''}`}
+              href="/ai-search"
+              onClick={handleOpenAiSearchPage}
+            >
+              AI Search
             </a>
 
             {PRIMARY_NAV_MENUS.map((menu) => {
@@ -173,7 +213,7 @@ export function Header({ onOpenContact }: HeaderProps) {
                     key={menu.id}
                     className="nav-link"
                     href="#portfolio"
-                    onClick={closeMegaMenu}
+                    onClick={(e) => goHomeHash(e, '#portfolio')}
                   >
                     {menu.label}
                   </a>
@@ -202,10 +242,11 @@ export function Header({ onOpenContact }: HeaderProps) {
 
           <div className="header-actions">
             <a
-              href="#faq"
+              href="/ai-search"
               className="header-search-btn"
-              aria-label="Jump to FAQ and information"
-              onClick={closeMegaMenu}
+              aria-label="Open DigitalZenX AI Search"
+              title="AI Search"
+              onClick={handleOpenAiSearchPage}
             >
               <Search size={19} strokeWidth={1.9} aria-hidden="true" />
             </a>
@@ -322,8 +363,12 @@ export function Header({ onOpenContact }: HeaderProps) {
           </div>
 
           <nav aria-label="Mobile" className="mobile-nav-list">
-            <a href="#home" className="mobile-nav-home" onClick={handleMobileNavLink}>
+            <a href="#home" className="mobile-nav-home" onClick={(e) => goHomeHash(e, '#home')}>
               Home
+            </a>
+
+            <a href="/ai-search" className="mobile-nav-home" onClick={handleOpenAiSearchPage}>
+              AI Search
             </a>
 
             {PRIMARY_NAV_MENUS.map((menu) => {
