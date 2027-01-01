@@ -40,6 +40,20 @@ Then rebuild the frontend:
 npm.cmd run build
 ```
 
+## Optional Secrets for DigitalZenX AI Growth Engine (`/api/growth/*`)
+The Growth Engine already works live using your existing `GEMINI_API_KEY` secret and D1 database `digitalzenx-growth-db` (`GROWTH_DB`).
+
+To unlock full **Mobile & Desktop PageSpeed scores + real screenshots** and **Google Safe Browsing threat lookups**, add these free-tier API keys as encrypted Wrangler secrets (never put them in frontend `.env`):
+
+```bat
+cd /d c:\Users\LENOVO\Digitalzenx.com\worker
+npx -y wrangler secret put PAGESPEED_API_KEY
+npx -y wrangler secret put SAFE_BROWSING_API_KEY
+```
+
+### Cloudflare R2 (Optional Screenshot/PDF Storage)
+R2 is not yet enabled on your Cloudflare account (`code: 10042`). If you want to persist screenshots or generated PDFs in R2 later, enable R2 once in the Cloudflare Dashboard, then create a bucket (`npx -y wrangler r2 bucket create digitalzenx-growth-assets`) and add an `r2_buckets` binding in `wrangler.jsonc`.
+
 ## Security Notes
 - Never put API keys in any `VITE_*` variable.
 - Rotate any API key that was ever pasted into chat or shown in a screenshot.

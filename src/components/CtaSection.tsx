@@ -19,11 +19,9 @@ export function CtaSection({ onOpenContact }: CtaSectionProps) {
 
       <div className="container cta-inner">
         <MotionReveal>
-          <p className="eyebrow" style={{ color: 'var(--accent-soft)' }}>
-            Next Step
-          </p>
+          <p className="eyebrow">Next Step</p>
           <h2 id="cta-heading" className="cta-title">
-            Ready to Transform Your Business?
+            Ready to Transform Your <span className="title-accent">Business?</span>
           </h2>
           <p className="cta-desc">
             Let&apos;s combine strategy, technology and intelligent automation to build what&apos;s

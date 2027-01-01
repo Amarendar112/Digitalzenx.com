@@ -36,10 +36,12 @@ export const BRAND_CONFIG = {
   market: 'India & International Markets',
   description:
     'DigitalZenX combines digital marketing expertise, modern software engineering and intelligent AI automation to help businesses improve their digital presence, streamline operations and accelerate growth.',
-  // Configurable contact placeholders — replace with verified details before launch.
+  // Official DigitalZenX contact details.
   contact: {
-    email: 'hello@digitalzenx.com',
-    emailVerified: false,
+    email: 'info@digitalzenx.com',
+    supportEmail: 'support@digitalzenx.com',
+    projectsEmail: 'projects@digitalzenx.com',
+    emailVerified: true,
     phoneLabel: 'To be configured',
     addressLabel: 'Warangal & Hyderabad, Telangana, India (Office: Warangal)',
   },
@@ -555,6 +557,8 @@ export interface IndustryItem {
   focus: string;
   capabilities: string[];
   description: string;
+  image: string;
+  imageAlt: string;
 }
 
 export const INDUSTRIES: IndustryItem[] = [
@@ -565,6 +569,8 @@ export const INDUSTRIES: IndustryItem[] = [
     capabilities: ['Local SEO', 'Appointment Funnels', 'WhatsApp Reminders', 'Patient Portals'],
     description:
       'Help clinics, hospitals, and wellness providers build trusted search visibility while simplifying appointment scheduling and patient follow-ups.',
+    image: '/images/industries/healthcare.jpg',
+    imageAlt: 'Healthcare professional working on a laptop beside a stethoscope representing digital clinic systems',
   },
   {
     id: 'real-estate',
@@ -573,6 +579,8 @@ export const INDUSTRIES: IndustryItem[] = [
     capabilities: ['Performance Ads', 'Lead Qualification Bots', 'Custom CRM', 'WhatsApp Follow-up'],
     description:
       'Capture high-intent property inquiries, automate immediate response and site-visit booking, and manage long sales cycles in one unified pipeline.',
+    image: '/images/industries/real-estate.jpg',
+    imageAlt: 'Modern architectural luxury villa illuminated at twilight',
   },
   {
     id: 'ecommerce',
@@ -581,6 +589,8 @@ export const INDUSTRIES: IndustryItem[] = [
     capabilities: ['Storefront Engineering', 'Meta & Google Ads', 'SEO & GEO', 'Order Automation'],
     description:
       'Pair fast, conversion-focused online stores with full-funnel paid acquisition and automated customer support across web and messaging.',
+    image: '/images/industries/ecommerce.jpg',
+    imageAlt: 'Contemporary retail boutique interior displaying curated apparel and merchandise',
   },
   {
     id: 'education',
@@ -589,6 +599,8 @@ export const INDUSTRIES: IndustryItem[] = [
     capabilities: ['Search & Paid Campaigns', 'Inquiry Chatbots', 'Enrollment CRM', 'Web Portals'],
     description:
       'Support institutions and edtech platforms with steady enrollment demand, automated counselor routing, and responsive admission workflows.',
+    image: '/images/industries/education.jpg',
+    imageAlt: 'University students collaborating with laptops inside a bright modern library',
   },
   {
     id: 'manufacturing',
@@ -597,6 +609,8 @@ export const INDUSTRIES: IndustryItem[] = [
     capabilities: ['B2B SEO', 'Corporate Websites', 'Distributor Portals', 'Process Automation'],
     description:
       'Modernize industrial brands online, streamline dealer and RFQ inquiries, and replace disconnected spreadsheets with custom software workflows.',
+    image: '/images/industries/manufacturing.jpg',
+    imageAlt: 'Engineer operating a laptop next to automated hardware assembly equipment on a factory floor',
   },
   {
     id: 'hospitality',
@@ -605,6 +619,8 @@ export const INDUSTRIES: IndustryItem[] = [
     capabilities: ['Local SEO', 'Booking Experiences', 'WhatsApp Concierge', 'Paid Campaigns'],
     description:
       'Grow direct reservations, reduce reliance on third-party portals, and automate pre-arrival and guest assistance conversations.',
+    image: '/images/industries/hospitality.jpg',
+    imageAlt: 'Warm sunset view of a boutique resort poolside lounge and timber pavilion',
   },
   {
     id: 'fmcg',
@@ -613,6 +629,8 @@ export const INDUSTRIES: IndustryItem[] = [
     capabilities: ['Social & Performance Media', 'D2C Storefronts', 'Campaign Pages', 'Retail Ops'],
     description:
       'Drive brand discovery, support D2C commerce growth, and streamline distributor communication across regional and international markets.',
+    image: '/images/industries/fmcg.jpg',
+    imageAlt: 'Organized fresh grocery and produce retail display representing food and FMCG brands',
   },
   {
     id: 'professional-services',
@@ -621,6 +639,8 @@ export const INDUSTRIES: IndustryItem[] = [
     capabilities: ['SEO & GEO', 'Conversion Websites', 'CRM Pipelines', 'Proposal Automation'],
     description:
       'Position consultancies, legal firms, and B2B advisors credibly online while organizing inbound discovery calls and client onboarding.',
+    image: '/images/industries/professional-services.jpg',
+    imageAlt: 'Advisory team leading a strategy planning session with laptops and project board',
   },
   {
     id: 'logistics',
@@ -629,6 +649,8 @@ export const INDUSTRIES: IndustryItem[] = [
     capabilities: ['Web Applications', 'Inquiry Automation', 'Process Workflows', 'Digital Presence'],
     description:
       'Connect customer status inquiries, quote requests, and back-office coordination through clean web platforms and automated messaging.',
+    image: '/images/industries/logistics.jpg',
+    imageAlt: 'Modern fulfillment warehouse with organized shelving racks and shipping bins',
   },
   {
     id: 'startups',
@@ -637,6 +659,8 @@ export const INDUSTRIES: IndustryItem[] = [
     capabilities: ['MVP & SaaS Builds', 'UI/UX Design', 'Go-To-Market Growth', 'AI Integrations'],
     description:
       'Move cleanly from product concept to market-ready web platform with integrated acquisition and automation from day one.',
+    image: '/images/industries/startups.jpg',
+    imageAlt: 'Startup software team collaborating around laptops in a modern workspace',
   },
 ];
 

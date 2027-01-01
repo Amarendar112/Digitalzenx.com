@@ -15,7 +15,8 @@ export function AiSolutionsSection({ onOpenContact }: AiSolutionsSectionProps) {
             <div>
               <p className="eyebrow">AI &amp; Automation</p>
               <h2 className="section-title">
-                Intelligent AI Solutions Built for Real Business Needs.
+                Intelligent AI Solutions Built for Real Business{' '}
+                <span className="title-accent">Needs.</span>
               </h2>
             </div>
             <p className="section-lead">
@@ -29,7 +30,7 @@ export function AiSolutionsSection({ onOpenContact }: AiSolutionsSectionProps) {
           <div className="ai-visual-card">
             <img
               src="/images/ai-solutions-core.jpg"
-              alt="Precision titanium and glass AI core visual representing intelligent automation systems"
+              alt="Macro photograph of a precision microchip and dark circuit board powering modern AI and automation hardware"
               loading="lazy"
             />
             <div className="ai-visual-caption">

@@ -6,15 +6,35 @@
 // ALL API keys live ONLY as encrypted Wrangler Secrets (GEMINI_API_KEY, etc.).
 // Never exposed in frontend JavaScript or committed to Git.
 
+import {
+  createGrowthJob,
+  getGrowthJobReport,
+  listRecentGrowthReports,
+  runGrowthPhase1,
+  runGrowthPhase2IfReady,
+} from './growth-engine/pipeline';
+import { validateAndNormalizeHomepageUrl } from './growth-engine/security-utils';
+import type { D1DatabaseLike, GrowthEnv } from './growth-engine/types';
+
 interface KVNamespaceLike {
   get(key: string): Promise<string | null>;
   put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
 }
 
-interface WorkerEnv {
+interface ExecutionContextLike {
+  waitUntil(promise: Promise<unknown>): void;
+}
+
+interface WorkerEnv extends GrowthEnv {
+  GROWTH_DB?: D1DatabaseLike;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
   GEMINI_SEARCH_MODEL?: string;
+  GEMINI_GROWTH_MODEL?: string;
+  PAGESPEED_API_KEY?: string;
+  SAFE_BROWSING_API_KEY?: string;
+  GROWTH_RATE_LIMIT_PER_HOUR?: string;
+  GROWTH_CACHE_MINUTES?: string;
   SEARCH_RATE_LIMIT_PER_MINUTE?: string;
   DAILY_SEARCH_LIMIT?: string;
   MONTHLY_SEARCH_LIMIT?: string;
@@ -26,7 +46,27 @@ interface WorkerEnv {
   GROQ_MODEL?: string;
   OPENROUTER_API_KEY?: string;
   OPENROUTER_MODEL?: string;
+  INQUIRY_RECIPIENT_EMAIL?: string;
+  HOSTINGER_MAIL_API_TOKEN?: string;
+  HOSTINGER_MAILBOX_ID?: string;
+  SMTP_HOST?: string;
+  SMTP_PORT?: string;
+  SMTP_USER?: string;
+  HOSTINGER_SMTP_PASSWORD?: string;
+  WEB3FORMS_ACCESS_KEY?: string;
+  RESEND_API_KEY?: string;
+  RESEND_FROM_EMAIL?: string;
   ALLOWED_ORIGINS?: string;
+}
+
+interface IncomingContactPayload {
+  name?: string;
+  email?: string;
+  company?: string;
+  service?: string;
+  topic?: string;
+  message?: string;
+  website?: string; // honeypot
 }
 
 interface IncomingHistoryItem {
@@ -92,6 +132,37 @@ const AI_SEARCH_SYSTEM_INSTRUCTION = [
 ].join('\n');
 
 // Safe URL extraction & HTML text extraction for live website queries (zero extra cost, SSRF-guarded)
+function isSafePublicUrl(rawUrl: string): URL | null {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+    const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '');
+    if (
+      host === 'localhost' ||
+      host.endsWith('.localhost') ||
+      host.endsWith('.local') ||
+      host.endsWith('.internal') ||
+      host === '0.0.0.0' ||
+      /^0\./.test(host) ||
+      /^127\./.test(host) ||
+      /^10\./.test(host) ||
+      /^192\.168\./.test(host) ||
+      /^169\.254\./.test(host) ||
+      /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(host) ||
+      /^172\.(1[6-9]|2\d|3[0-1])\./.test(host) ||
+      host === '::1' ||
+      /^fc[0-9a-f]{2}:/i.test(host) ||
+      /^fd[0-9a-f]{2}:/i.test(host) ||
+      /^fe80:/i.test(host)
+    ) {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 function extractCandidateUrls(query: string): string[] {
   const found: string[] = [];
   const urlMatches = query.match(/https?:\/\/[^\s)>"']+/gi) ?? [];
@@ -110,33 +181,14 @@ function extractCandidateUrls(query: string): string[] {
   const safe: string[] = [];
   const seen = new Set<string>();
   for (const candidate of found) {
-    try {
-      const parsed = new URL(candidate);
-      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') continue;
-      const host = parsed.hostname.toLowerCase();
-      // Block localhost / private / link-local hosts (SSRF guard)
-      if (
-        host === 'localhost' ||
-        host.endsWith('.local') ||
-        /^127\./.test(host) ||
-        /^10\./.test(host) ||
-        /^192\.168\./.test(host) ||
-        /^169\.254\./.test(host) ||
-        /^172\.(1[6-9]|2\d|3[0-1])\./.test(host) ||
-        host === '::1' ||
-        host === '[::1]'
-      ) {
-        continue;
-      }
-      const normalized = parsed.href;
-      if (!seen.has(normalized)) {
-        seen.add(normalized);
-        safe.push(normalized);
-      }
-      if (safe.length >= 2) break;
-    } catch {
-      // ignore invalid URL
+    const parsed = isSafePublicUrl(candidate);
+    if (!parsed) continue;
+    const normalized = parsed.href;
+    if (!seen.has(normalized)) {
+      seen.add(normalized);
+      safe.push(normalized);
     }
+    if (safe.length >= 2) break;
   }
   return safe;
 }
@@ -213,16 +265,33 @@ async function fetchLivePageContext(
   targetUrl: string,
 ): Promise<{ source: SearchSource; contextText: string } | null> {
   try {
-    const res = await fetch(targetUrl, {
-      method: 'GET',
-      redirect: 'follow',
-      signal: AbortSignal.timeout(7000),
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; DigitalZenX-AISearch/1.0; +https://digitalzenx.com)',
-        Accept: 'text/html,application/xhtml+xml',
-      },
-    });
-    if (!res.ok) return null;
+    // Follow redirects manually so every hop passes the SSRF public-host check
+    let currentUrl = targetUrl;
+    let res: Response | null = null;
+    for (let hop = 0; hop <= 4; hop += 1) {
+      if (!isSafePublicUrl(currentUrl)) return null;
+      res = await fetch(currentUrl, {
+        method: 'GET',
+        redirect: 'manual',
+        signal: AbortSignal.timeout(7000),
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (compatible; DigitalZenX-AISearch/1.0; +https://digitalzenx.com)',
+          Accept: 'text/html,application/xhtml+xml',
+        },
+      });
+      if (res.status >= 300 && res.status < 400) {
+        const loc = res.headers.get('Location');
+        if (!loc || hop === 4) return null;
+        try {
+          currentUrl = new URL(loc, currentUrl).href;
+        } catch {
+          return null;
+        }
+        continue;
+      }
+      break;
+    }
+    if (!res || !res.ok) return null;
 
     const contentType = res.headers.get('Content-Type') ?? '';
     if (!/text\/html|application\/xhtml/i.test(contentType)) return null;
@@ -411,6 +480,12 @@ function jsonResponse(
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
+      'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+      'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
       ...corsHeaders,
     },
   });
@@ -1027,30 +1102,340 @@ async function handleAiSearch(
   }
 
   if (quotaExhausted) {
+    console.log(JSON.stringify({ event: 'search_quota_exhausted', attempts }));
     return jsonResponse(
       {
         error: 'Google Gemini API quota is temporarily exhausted. Please wait a moment and try again.',
         code: 'API_QUOTA_EXHAUSTED',
-        attempts,
       },
       429,
       corsHeaders,
     );
   }
 
+  console.log(JSON.stringify({ event: 'search_unavailable', attempts }));
   return jsonResponse(
     {
       error: 'AI Search is temporarily unavailable. Please try again in a moment.',
       code: 'SEARCH_UNAVAILABLE',
-      attempts,
     },
     503,
     corsHeaders,
   );
 }
 
+// ---------------------------------------------------------------------------
+// Contact Inquiry Handler (POST /api/contact) -> info@digitalzenx.com + D1 Backup
+// ---------------------------------------------------------------------------
+async function handleContactInquiry(
+  request: Request,
+  env: WorkerEnv,
+  corsHeaders: HeadersInit,
+): Promise<Response> {
+  const clientIp = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  const rate = checkRateLimit(`contact:${clientIp}`, 5);
+  if (!rate.allowed) {
+    return jsonResponse(
+      { error: `Too many inquiries sent. Please wait ${rate.retryAfterSec}s before trying again.` },
+      429,
+      corsHeaders,
+    );
+  }
+
+  const payload = await readBoundedJson<IncomingContactPayload>(request);
+  if (!payload) {
+    return jsonResponse({ error: 'Invalid inquiry payload.' }, 400, corsHeaders);
+  }
+
+  // Silent honeypot drop for bots
+  if (typeof payload.website === 'string' && payload.website.trim().length > 0) {
+    return jsonResponse({ ok: true, delivered: false }, 200, corsHeaders);
+  }
+
+  const name = typeof payload.name === 'string' ? payload.name.trim().slice(0, 120) : '';
+  const email = typeof payload.email === 'string' ? payload.email.trim().slice(0, 180) : '';
+  const company = typeof payload.company === 'string' ? payload.company.trim().slice(0, 140) : '';
+  const service =
+    typeof payload.service === 'string' && payload.service.trim()
+      ? payload.service.trim().slice(0, 100)
+      : 'General Inquiry';
+  const topic = typeof payload.topic === 'string' ? payload.topic.trim().slice(0, 160) : '';
+  const message = typeof payload.message === 'string' ? payload.message.trim().slice(0, 3000) : '';
+
+  if (name.length < 2) {
+    return jsonResponse({ error: 'Please enter your full name.' }, 400, corsHeaders);
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return jsonResponse({ error: 'Please enter a valid email address.' }, 400, corsHeaders);
+  }
+  if (message.length < 8) {
+    return jsonResponse({ error: 'Please share a brief description of your project goals.' }, 400, corsHeaders);
+  }
+
+  const recipient = (env.INQUIRY_RECIPIENT_EMAIL?.trim() || 'info@digitalzenx.com').toLowerCase();
+  const inquiryId = crypto.randomUUID();
+  const subject = `New DigitalZenX Inquiry — ${service}${name ? ` (${name})` : ''}`;
+
+  // 1. Persist every inquiry in D1 first so zero leads are ever lost
+  let savedToDb = false;
+  if (env.GROWTH_DB) {
+    try {
+      await env.GROWTH_DB.prepare(
+        `INSERT INTO contact_inquiries (id, name, email, company, service, topic, message, recipient, delivery_status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
+      )
+        .bind(inquiryId, name, email, company || null, service, topic || null, message, recipient)
+        .run();
+      savedToDb = true;
+    } catch {
+      console.log(JSON.stringify({ event: 'contact_db_save_failed', inquiryId }));
+    }
+  }
+
+  const plainText = [
+    `New Website Inquiry for ${recipient}`,
+    `--------------------------------`,
+    `Name: ${name}`,
+    `Email: ${email}`,
+    company ? `Company: ${company}` : null,
+    `Primary Focus: ${service}`,
+    topic ? `Topic: ${topic}` : null,
+    '',
+    'Project Goals:',
+    message,
+    '',
+    `Inquiry ID: ${inquiryId}`,
+  ]
+    .filter((line): line is string => line !== null)
+    .join('\n');
+
+  const escapeHtml = (s: string) =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  let deliveryStatus = 'saved_db_only';
+  let delivered = false;
+
+  const htmlBody = `<div style="font-family:Arial,sans-serif;line-height:1.6;color:#0f172a">
+    <h2 style="margin:0 0 12px;color:#0f172a">New Website Inquiry — DigitalZenX</h2>
+    <p><strong>Name:</strong> ${escapeHtml(name)}<br>
+       <strong>Email:</strong> ${escapeHtml(email)}<br>
+       ${company ? `<strong>Company:</strong> ${escapeHtml(company)}<br>` : ''}
+       <strong>Primary Focus:</strong> ${escapeHtml(service)}<br>
+       ${topic ? `<strong>Topic:</strong> ${escapeHtml(topic)}<br>` : ''}</p>
+    <h3 style="margin:16px 0 6px;color:#0f172a">Project Goals</h3>
+    <p style="white-space:pre-wrap;background:#f4f7fb;padding:12px;border-radius:8px;border-left:3px solid #e50920">${escapeHtml(message)}</p>
+    <p style="font-size:12px;color:#64748b;margin-top:16px">Reply directly to this email to respond to ${escapeHtml(name)} (${escapeHtml(email)}).<br>Inquiry ID: ${inquiryId}</p>
+  </div>`;
+
+  // 2. Priority #1: Official Hostinger Mail API (HTTPS port 443 -> zero SMTP block, zero 3rd-party limits!)
+  const hostingerMailToken = env.HOSTINGER_MAIL_API_TOKEN?.trim();
+  if (hostingerMailToken) {
+    try {
+      let mailboxId = env.HOSTINGER_MAILBOX_ID?.trim() || '';
+      if (!mailboxId) {
+        const meRes = await fetch('https://api.mail.hostinger.com/api/v1/me', {
+          method: 'GET',
+          signal: AbortSignal.timeout(8000),
+          headers: {
+            Authorization: `Bearer ${hostingerMailToken}`,
+            Accept: 'application/json',
+          },
+        });
+        if (meRes.ok) {
+          const meData = (await meRes.json()) as {
+            data?: { mailboxes?: { resourceId?: string; address?: string }[] };
+            mailboxes?: { resourceId?: string; address?: string }[];
+          };
+          const list = meData.data?.mailboxes ?? meData.mailboxes ?? [];
+          const match =
+            list.find((m) => (m.address ?? '').toLowerCase() === recipient) ?? list[0];
+          mailboxId = match?.resourceId?.trim() ?? '';
+        } else {
+          deliveryStatus = `hostinger_api_me_${meRes.status}`;
+          console.log(JSON.stringify({ event: 'contact_hostinger_me_failed', status: meRes.status }));
+        }
+      }
+
+      if (mailboxId) {
+        const sendRes = await fetch(
+          `https://api.mail.hostinger.com/api/v1/mailboxes/${encodeURIComponent(mailboxId)}/send`,
+          {
+            method: 'POST',
+            signal: AbortSignal.timeout(10_000),
+            headers: {
+              Authorization: `Bearer ${hostingerMailToken}`,
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({
+              to: [recipient],
+              fromName: `${name} (DigitalZenX Website)`.slice(0, 80),
+              subject,
+              text: plainText,
+              html: htmlBody,
+            }),
+          },
+        );
+        if (sendRes.ok || sendRes.status === 202 || sendRes.status === 204) {
+          delivered = true;
+          deliveryStatus = 'sent_hostinger_mail_api';
+        } else {
+          const errSnippet = (await sendRes.text().catch(() => '')).replace(/[^\x20-\x7E]/g, '').slice(0, 100);
+          deliveryStatus = `hostinger_api_send_${sendRes.status}:${errSnippet}`;
+          console.log(JSON.stringify({ event: 'contact_hostinger_send_failed', status: sendRes.status }));
+        }
+      }
+    } catch (err) {
+      deliveryStatus = `hostinger_api_exc:${err instanceof Error ? err.message.slice(0, 80) : 'err'}`;
+      console.log(JSON.stringify({ event: 'contact_hostinger_api_exception' }));
+    }
+  }
+
+  // 3. Fallback #2: Direct Hostinger PHP endpoint on digitalzenx.com (if uploaded to public_html/)
+  const hostingerEndpoint = 'https://digitalzenx.com/send-inquiry.php';
+  if (!delivered) {
+    try {
+      const phpRes = await fetch(hostingerEndpoint, {
+        method: 'POST',
+        signal: AbortSignal.timeout(10_000),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({ id: inquiryId, name, email, company, service, topic, message }),
+      });
+      if (phpRes.ok) {
+        const phpData = (await phpRes.json().catch(() => ({}))) as { ok?: boolean; delivered?: boolean };
+        if (phpData.ok && phpData.delivered) {
+          delivered = true;
+          deliveryStatus = 'sent_hostinger_php';
+        }
+      } else if (phpRes.status !== 404 && !deliveryStatus.startsWith('hostinger_api_')) {
+        deliveryStatus = `hostinger_php_http_${phpRes.status}`;
+        console.log(JSON.stringify({ event: 'contact_hostinger_php_failed', status: phpRes.status }));
+      }
+    } catch {
+      console.log(JSON.stringify({ event: 'contact_hostinger_php_exception' }));
+    }
+  }
+
+  // 3. Fallback #2: Resend API if RESEND_API_KEY secret is configured
+  const resendKey = env.RESEND_API_KEY?.trim();
+  if (!delivered && resendKey) {
+    try {
+      const fromEmail = env.RESEND_FROM_EMAIL?.trim() || 'DigitalZenX Website <onboarding@resend.dev>';
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        signal: AbortSignal.timeout(8000),
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [recipient],
+          reply_to: email,
+          subject,
+          text: plainText,
+          html: htmlBody,
+        }),
+      });
+      if (res.ok) {
+        delivered = true;
+        deliveryStatus = 'sent_resend';
+      } else {
+        console.log(JSON.stringify({ event: 'contact_resend_failed', status: res.status }));
+      }
+    } catch {
+      console.log(JSON.stringify({ event: 'contact_resend_exception' }));
+    }
+  }
+
+  // 3. Otherwise deliver via Web3Forms API (free, zero DNS setup — set WEB3FORMS_ACCESS_KEY secret)
+  const web3FormsKey = env.WEB3FORMS_ACCESS_KEY?.trim();
+  if (!delivered && web3FormsKey) {
+    try {
+      const wfRes = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        signal: AbortSignal.timeout(10_000),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: web3FormsKey,
+          subject,
+          from_name: `${name} (DigitalZenX Website)`,
+          replyto: email,
+          name,
+          email,
+          company: company || 'Not specified',
+          service,
+          topic: topic || 'Website Inquiry',
+          message,
+        }),
+      });
+      const wfData = (await wfRes.json().catch(() => ({}))) as { success?: boolean; message?: string };
+      if (wfRes.ok && wfData.success === true) {
+        delivered = true;
+        deliveryStatus = 'sent_web3forms';
+      } else {
+        console.log(
+          JSON.stringify({
+            event: 'contact_web3forms_failed',
+            status: wfRes.status,
+            message: String(wfData.message ?? '').slice(0, 120),
+          }),
+        );
+      }
+    } catch {
+      console.log(JSON.stringify({ event: 'contact_web3forms_exception' }));
+    }
+  }
+
+  if (savedToDb && env.GROWTH_DB) {
+    await env.GROWTH_DB.prepare(`UPDATE contact_inquiries SET delivery_status = ? WHERE id = ?`)
+      .bind(deliveryStatus, inquiryId)
+      .run()
+      .catch(() => {});
+  }
+
+  console.log(JSON.stringify({ event: 'contact_inquiry', inquiryId, deliveryStatus, delivered, savedToDb }));
+
+  if (!delivered && !savedToDb) {
+    return jsonResponse(
+      {
+        error: `Could not send inquiry automatically right now. Please email us directly at ${recipient}.`,
+        recipient,
+      },
+      502,
+      corsHeaders,
+    );
+  }
+
+  const emailProviderConfigured = Boolean(delivered || hostingerMailToken || resendKey || web3FormsKey);
+  return jsonResponse(
+    {
+      ok: true,
+      id: inquiryId,
+      recipient,
+      delivered,
+      emailProviderConfigured,
+      message: delivered
+        ? `Your inquiry has been delivered directly to ${recipient}. Our team will respond shortly.`
+        : `Your inquiry has been saved securely for ${recipient}. You can also email us directly at ${recipient}.`,
+    },
+    200,
+    corsHeaders,
+  );
+}
+
 export default {
-  async fetch(request: Request, env: WorkerEnv): Promise<Response> {
+  async fetch(
+    request: Request,
+    env: WorkerEnv,
+    ctx: ExecutionContextLike,
+  ): Promise<Response> {
     const origin = request.headers.get('Origin');
     const allowedOrigins = getAllowedOrigins(env);
     const corsHeaders = buildCorsHeaders(origin, allowedOrigins);
@@ -1068,6 +1453,59 @@ export default {
       return jsonResponse({ error: 'Origin not allowed' }, 403, corsHeaders);
     }
 
+    // ------------------------------------------------------------------
+    // DigitalZenX AI Growth Engine Endpoints (Homepage-Only Audit + D1)
+    // ------------------------------------------------------------------
+    if (request.method === 'POST' && pathname === '/api/growth/analyze') {
+      const payload = await readBoundedJson<{ url?: string }>(request);
+      if (!payload || typeof payload.url !== 'string') {
+        return jsonResponse({ error: 'Please provide a website URL to analyze.' }, 400, corsHeaders);
+      }
+      const normalized = validateAndNormalizeHomepageUrl(payload.url);
+      if ('error' in normalized) {
+        return jsonResponse({ error: normalized.error }, 400, corsHeaders);
+      }
+      const clientIp = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+      const created = await createGrowthJob(env, normalized, clientIp);
+      if ('error' in created) {
+        return jsonResponse({ error: created.error }, created.status, corsHeaders);
+      }
+      if (!created.cached) {
+        ctx.waitUntil(runGrowthPhase1(env, created.jobId, normalized));
+      }
+      return jsonResponse(
+        {
+          jobId: created.jobId,
+          cached: created.cached,
+          normalizedUrl: normalized.normalizedUrl,
+          status: created.cached ? 'Completed' : 'Submitted',
+        },
+        created.cached ? 200 : 202,
+        corsHeaders,
+      );
+    }
+
+    if (request.method === 'GET' && pathname.startsWith('/api/growth/jobs/')) {
+      const jobId = pathname.slice('/api/growth/jobs/'.length).trim();
+      if (!jobId || !/^[a-zA-Z0-9-]+$/.test(jobId)) {
+        return jsonResponse({ error: 'Invalid job ID.' }, 400, corsHeaders);
+      }
+      const { report, triggerPhase2 } = await getGrowthJobReport(env, jobId);
+      if (!report) {
+        return jsonResponse({ error: 'Analysis report not found.' }, 404, corsHeaders);
+      }
+      if (triggerPhase2) {
+        // Trigger Phase 2 in this poll request's fresh 30s Worker budget!
+        ctx.waitUntil(runGrowthPhase2IfReady(env, jobId));
+      }
+      return jsonResponse(report, 200, corsHeaders);
+    }
+
+    if (request.method === 'GET' && pathname === '/api/growth/reports') {
+      const reports = await listRecentGrowthReports(env);
+      return jsonResponse({ reports }, 200, corsHeaders);
+    }
+
     // Backend-only usage stats endpoint (protected — requires ADMIN_USAGE_TOKEN secret)
     if (request.method === 'GET' && pathname === '/api/search/usage') {
       const adminToken = env.ADMIN_USAGE_TOKEN?.trim();
@@ -1079,9 +1517,19 @@ export default {
       return jsonResponse(buildUsageResponse(env, bucket, persistence), 200, corsHeaders);
     }
 
+    // Contact inquiry endpoint (sends to info@digitalzenx.com + saves backup in D1)
+    if (request.method === 'POST' && pathname === '/api/contact') {
+      return handleContactInquiry(request, env, corsHeaders);
+    }
+
     // Unified AI Search endpoint (Google Search Grounding)
     if (request.method === 'POST' && pathname === '/api/search') {
       return handleAiSearch(request, env, corsHeaders);
+    }
+
+    // Reject unknown /api/* paths cleanly instead of falling through to chatbot handler
+    if (pathname.startsWith('/api/')) {
+      return jsonResponse({ error: 'Not found' }, 404, corsHeaders);
     }
 
     // Existing ZenX AI Chatbot endpoint (POST /)
@@ -1165,8 +1613,9 @@ export default {
       console.log(JSON.stringify({ event: 'provider_exception', provider: 'openrouter' }));
     }
 
+    console.log(JSON.stringify({ event: 'chat_all_providers_failed', attempts }));
     return jsonResponse(
-      { error: 'All AI providers are temporarily unavailable', attempts },
+      { error: 'All AI providers are temporarily unavailable' },
       503,
       corsHeaders,
     );

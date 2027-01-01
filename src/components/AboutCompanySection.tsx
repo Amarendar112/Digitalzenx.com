@@ -76,7 +76,7 @@ export function AboutCompanySection({ onOpenContact }: AboutCompanySectionProps)
             <h2 id="about-company-heading" className="about-title">
               Built on Experience.
               <br />
-              <span>Driven by Innovation.</span>
+              Driven by <span>Innovation.</span>
             </h2>
 
             <div className="about-prose">

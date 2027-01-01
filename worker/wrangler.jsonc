@@ -9,15 +9,29 @@
       "enabled": true
     }
   },
+  "d1_databases": [
+    {
+      "binding": "GROWTH_DB",
+      "database_name": "digitalzenx-growth-db",
+      "database_id": "9a59c384-c675-4b70-a104-8d2cc3f29fcc"
+    }
+  ],
   "vars": {
     "GEMINI_MODEL": "gemini-3-flash-preview",
     "GEMINI_SEARCH_MODEL": "gemini-3-flash-preview",
+    "GEMINI_GROWTH_MODEL": "gemini-3-flash-preview",
+    "GROWTH_RATE_LIMIT_PER_HOUR": "12",
+    "GROWTH_CACHE_MINUTES": "20",
     "SEARCH_RATE_LIMIT_PER_MINUTE": "12",
     "DAILY_SEARCH_LIMIT": "500",
     "MONTHLY_SEARCH_LIMIT": "10000",
     "USAGE_ALERT_THRESHOLD_PCT": "80",
     "GROQ_MODEL": "openai/gpt-oss-20b",
     "OPENROUTER_MODEL": "openrouter/free",
+    "INQUIRY_RECIPIENT_EMAIL": "info@digitalzenx.com",
+    "SMTP_HOST": "smtp.hostinger.com",
+    "SMTP_PORT": "465",
+    "SMTP_USER": "info@digitalzenx.com",
     "ALLOWED_ORIGINS": "https://digitalzenx.com,https://www.digitalzenx.com,http://localhost:5173,http://127.0.0.1:5173"
   }
 }

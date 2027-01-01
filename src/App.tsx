@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Cookie } from 'lucide-react';
 import { AboutCompanySection } from './components/AboutCompanySection';
 import { AiSearchPage } from './components/AiSearchPage';
 import { AiSearchSection } from './components/AiSearchSection';
@@ -14,6 +15,7 @@ import { GrowthPartnerSection } from './components/GrowthPartnerSection';
 import { Header } from './components/Header';
 import { HeroSlider } from './components/HeroSlider';
 import { IndustriesSection } from './components/IndustriesSection';
+import { LegalPage, type LegalDocType } from './components/LegalPage';
 import { PortfolioSection } from './components/PortfolioSection';
 import { ProcessSection } from './components/ProcessSection';
 import { WhyChooseSection } from './components/WhyChooseSection';
@@ -22,11 +24,15 @@ import {
   scrollToCapabilityCard,
 } from './utils/serviceNavigation';
 
-type AppRoute = 'home' | 'ai-search';
+type AppRoute = 'home' | 'ai-search' | LegalDocType;
 
 function getRouteFromLocation(): AppRoute {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
-  return path === '/ai-search' ? 'ai-search' : 'home';
+  if (path === '/ai-search') return 'ai-search';
+  if (path === '/privacy-policy') return 'privacy-policy';
+  if (path === '/terms' || path === '/terms-and-conditions') return 'terms';
+  if (path === '/cookie-policy' || path === '/cookies') return 'cookie-policy';
+  return 'home';
 }
 
 function getQueryFromLocation(): string {
@@ -50,15 +56,20 @@ export function App() {
         return;
       }
 
-      const target = resolveServiceTarget(window.location.hash);
+      const hash = window.location.hash;
+      const target = resolveServiceTarget(hash);
       if (target) {
         window.requestAnimationFrame(() => {
           scrollToCapabilityCard(target.cardId, behavior);
         });
+      } else if (hash && hash.startsWith('#')) {
+        window.requestAnimationFrame(() => {
+          document.querySelector(hash)?.scrollIntoView({ behavior });
+        });
       }
     };
 
-    if (getRouteFromLocation() === 'home' && resolveServiceTarget(window.location.hash)) {
+    if (getRouteFromLocation() === 'home' && window.location.hash) {
       syncRouteAndHash('auto');
     }
 
@@ -87,25 +98,34 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const navigateToLegal = (doc: LegalDocType) => {
+    window.history.pushState(null, '', `/${doc}`);
+    setRoute(doc);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const navigateHome = (hash = '') => {
     const targetUrl = hash && hash.startsWith('#') ? `/${hash}` : '/';
     window.history.pushState(null, '', targetUrl);
     setRoute('home');
 
+    // Double rAF guarantees the home view DOM has committed before querying section anchors
     window.requestAnimationFrame(() => {
-      if (hash && hash.startsWith('#')) {
-        const serviceTarget = resolveServiceTarget(hash);
-        if (serviceTarget) {
-          scrollToCapabilityCard(serviceTarget.cardId, 'smooth');
-          return;
+      window.requestAnimationFrame(() => {
+        if (hash && hash.startsWith('#')) {
+          const serviceTarget = resolveServiceTarget(hash);
+          if (serviceTarget) {
+            scrollToCapabilityCard(serviceTarget.cardId, 'smooth');
+            return;
+          }
+          const el = document.querySelector(hash);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+            return;
+          }
         }
-        const el = document.querySelector(hash);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-          return;
-        }
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     });
   };
 
@@ -117,7 +137,7 @@ export function App() {
 
       <Header
         onOpenContact={handleOpenContact}
-        currentRoute={route}
+        currentRoute={route === 'ai-search' ? 'ai-search' : 'home'}
         onNavigateAiSearch={() => navigateToAiSearch()}
         onNavigateHome={navigateHome}
       />
@@ -128,6 +148,12 @@ export function App() {
             initialQuery={searchInitialQuery}
             onBackHome={() => navigateHome('#home')}
             onOpenContact={handleOpenContact}
+          />
+        ) : route === 'privacy-policy' || route === 'terms' || route === 'cookie-policy' ? (
+          <LegalPage
+            doc={route}
+            onBackHome={() => navigateHome('#home')}
+            onSwitchDoc={navigateToLegal}
           />
         ) : (
           <>
@@ -151,7 +177,11 @@ export function App() {
         )}
       </main>
 
-      <Footer onOpenContact={handleOpenContact} />
+      <Footer
+        onOpenContact={handleOpenContact}
+        onNavigateHome={navigateHome}
+        onNavigateLegal={navigateToLegal}
+      />
 
       <ContactDialog
         open={contactOpen}
@@ -159,7 +189,17 @@ export function App() {
         onClose={() => setContactOpen(false)}
       />
 
-      <ChatWidget onOpenContact={handleOpenContact} />
+      <button
+        type="button"
+        className="floating-cookie-btn"
+        aria-label="Open Cookie Policy"
+        title="Cookie Policy"
+        onClick={() => navigateToLegal('cookie-policy')}
+      >
+        <Cookie size={19} strokeWidth={1.9} aria-hidden="true" />
+      </button>
+
+      <ChatWidget onOpenContact={handleOpenContact} onNavigateHome={navigateHome} />
     </>
   );
 }

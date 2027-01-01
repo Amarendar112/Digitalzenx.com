@@ -156,7 +156,10 @@ export function ProcessSection() {
           <div className="section-header section-header--split">
             <div>
               <p className="eyebrow">How We Deliver</p>
-              <h2 className="section-title">Structured Execution From Strategy to Scale.</h2>
+              <h2 className="section-title">
+                Structured Execution From Strategy to{' '}
+                <span className="title-accent">Scale.</span>
+              </h2>
             </div>
             <p className="section-lead">
               A clear, four-stage delivery framework keeps business goals, technical decisions, and

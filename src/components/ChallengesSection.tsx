@@ -214,6 +214,7 @@ export function ChallengesSection({ onOpenContact }: ChallengesSectionProps) {
                           <button
                             type="button"
                             className="nf-action-btn nf-action-btn--play"
+                            tabIndex={isHovered ? 0 : -1}
                             aria-label={`Explore ${item.solutionCategory}`}
                             onClick={(e) => {
                               e.stopPropagation();
@@ -226,6 +227,7 @@ export function ChallengesSection({ onOpenContact }: ChallengesSectionProps) {
                           <button
                             type="button"
                             className={`nf-action-btn ${isSaved ? 'is-active' : ''}`}
+                            tabIndex={isHovered ? 0 : -1}
                             aria-label={isSaved ? 'Remove from saved list' : 'Save challenge'}
                             aria-pressed={isSaved}
                             onClick={(e) => {
@@ -243,6 +245,7 @@ export function ChallengesSection({ onOpenContact }: ChallengesSectionProps) {
                           <button
                             type="button"
                             className={`nf-action-btn ${isLiked ? 'is-active' : ''}`}
+                            tabIndex={isHovered ? 0 : -1}
                             aria-label={isLiked ? 'Remove priority mark' : 'Mark as relevant'}
                             aria-pressed={isLiked}
                             onClick={(e) => {
@@ -257,6 +260,7 @@ export function ChallengesSection({ onOpenContact }: ChallengesSectionProps) {
                         <button
                           type="button"
                           className="nf-action-btn"
+                          tabIndex={isHovered ? 0 : -1}
                           aria-label={`More info about ${item.title}`}
                           onClick={(e) => {
                             e.stopPropagation();

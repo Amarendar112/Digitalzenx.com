@@ -70,6 +70,10 @@ export function Header({
     }
   };
 
+  useEffect(() => {
+    return () => clearCloseTimer();
+  }, []);
+
   const scheduleClose = () => {
     if (pinnedMenuId) return;
     clearCloseTimer();
@@ -288,7 +292,7 @@ export function Header({
                 <a
                   href={activeMenu.introCtaHref}
                   className="text-link text-link--dark"
-                  onClick={closeMegaMenu}
+                  onClick={(e) => handleNavAnchorClick(e, activeMenu.introCtaHref)}
                 >
                   <span>{activeMenu.introCtaLabel}</span>
                   <ArrowRight aria-hidden="true" />
@@ -328,7 +332,7 @@ export function Header({
                   <a
                     href={activeMenu.featured.href}
                     className="text-link text-link--dark"
-                    onClick={closeMegaMenu}
+                    onClick={(e) => handleNavAnchorClick(e, activeMenu.featured!.href)}
                   >
                     <span>{activeMenu.featured.ctaLabel}</span>
                     <ArrowRight aria-hidden="true" />

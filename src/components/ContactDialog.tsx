@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowRight, CheckCircle2, X } from 'lucide-react';
+import { AlertTriangle, ArrowRight, CheckCircle2, Mail, X } from 'lucide-react';
+import { BRAND_CONFIG } from '../data/siteData';
+
+const DEFAULT_API_BASE = 'https://digitalzenx-chat-proxy.jaalthariamarendar.workers.dev';
+const API_BASE = ((import.meta.env.VITE_CHAT_API_URL ?? '').trim() || DEFAULT_API_BASE).replace(
+  /\/+$/,
+  '',
+);
 
 interface ContactDialogProps {
   open: boolean;
@@ -10,11 +17,18 @@ interface ContactDialogProps {
 export function ContactDialog({ open, topic, onClose }: ContactDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [delivered, setDelivered] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [confirmationText, setConfirmationText] = useState('');
   const [selectedService, setSelectedService] = useState('Digital Marketing');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState(''); // spam honeypot
+
+  const targetEmail = BRAND_CONFIG.contact.email;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -22,6 +36,8 @@ export function ContactDialog({ open, topic, onClose }: ContactDialogProps) {
 
     if (open && !dialog.open) {
       setSubmitted(false);
+      setSubmitError(null);
+      setConfirmationText('');
       if (topic) {
         if (/ai|agent|whatsapp|bot|automation|workflow/i.test(topic)) {
           setSelectedService('AI & Automation');
@@ -37,17 +53,71 @@ export function ContactDialog({ open, topic, onClose }: ContactDialogProps) {
     }
   }, [open, topic]);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const mailtoHref = `mailto:${targetEmail}?subject=${encodeURIComponent(
+    `New Inquiry — ${selectedService}${name ? ` (${name})` : ''}`,
+  )}&body=${encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\nCompany: ${company || '-'}\nService: ${selectedService}\nTopic: ${topic || '-'}\n\nProject Goals:\n${message}`,
+  )}`;
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitted(true);
+    if (submitting) return;
+
+    setSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const res = await fetch(`${API_BASE}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          company: company.trim(),
+          service: selectedService,
+          topic: topic.trim(),
+          message: message.trim(),
+          website,
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        delivered?: boolean;
+        message?: string;
+        error?: string;
+      };
+
+      if (!res.ok || !data.ok) {
+        setSubmitError(
+          data.error || `Unable to send your inquiry right now. Please email ${targetEmail} directly.`,
+        );
+        return;
+      }
+
+      setDelivered(Boolean(data.delivered));
+      setConfirmationText(
+        data.message || `Your inquiry has been sent to ${targetEmail}. Our team will respond shortly.`,
+      );
+      setSubmitted(true);
+    } catch {
+      setSubmitError(
+        `Network error while sending your inquiry. Please email ${targetEmail} directly.`,
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const resetAndClose = () => {
     setSubmitted(false);
+    setSubmitError(null);
+    setConfirmationText('');
     setName('');
     setEmail('');
     setCompany('');
     setMessage('');
+    setWebsite('');
     onClose();
   };
 
@@ -84,18 +154,35 @@ export function ContactDialog({ open, topic, onClose }: ContactDialogProps) {
           <div className="dialog-success-icon" aria-hidden="true">
             <CheckCircle2 size={26} />
           </div>
-          <h3>Inquiry Preview Captured</h3>
+          <h3>{delivered ? 'Inquiry Sent' : 'Inquiry Saved'}</h3>
           <p>
-            Thank you{name ? `, ${name}` : ''}. Your {selectedService.toLowerCase()} inquiry is
-            ready. Connect this form handler to your preferred email API or CRM webhook before
-            production launch.
+            Thank you{name ? `, ${name}` : ''}. {confirmationText}
           </p>
+          {!delivered && (
+            <a href={mailtoHref} className="btn btn-outline-dark">
+              <Mail size={16} aria-hidden="true" />
+              <span>Also Send via Email App</span>
+            </a>
+          )}
           <button type="button" className="btn btn-primary" onClick={resetAndClose}>
             Return to Homepage
           </button>
         </div>
       ) : (
         <form className="dialog-form" onSubmit={handleSubmit}>
+          <div className="form-honeypot" aria-hidden="true">
+            <label htmlFor="contact-website">Leave blank</label>
+            <input
+              id="contact-website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+            />
+          </div>
+
           <div className="form-row">
             <div className="form-field">
               <label htmlFor="contact-name">Full Name</label>
@@ -165,19 +252,38 @@ export function ContactDialog({ open, topic, onClose }: ContactDialogProps) {
               name="message"
               rows={4}
               required
+              minLength={8}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Briefly describe your goals, challenges, and timeline."
             />
           </div>
 
+          {submitError && (
+            <div className="form-error" role="alert">
+              <AlertTriangle size={16} aria-hidden="true" />
+              <div>
+                <span>{submitError}</span>{' '}
+                <a href={mailtoHref} className="form-direct-link">
+                  Open email app
+                </a>
+              </div>
+            </div>
+          )}
+
           <p className="form-note">
-            Note: Frontend demo confirmation only — wire to your live email or CRM endpoint before
-            going live.
+            <Mail size={14} aria-hidden="true" />
+            <span>
+              Inquiries are delivered directly to{' '}
+              <a href={`mailto:${targetEmail}`} className="form-direct-link">
+                {targetEmail}
+              </a>
+              .
+            </span>
           </p>
 
-          <button type="submit" className="btn btn-primary">
-            <span>Submit Inquiry</span>
+          <button type="submit" className="btn btn-primary" disabled={submitting}>
+            <span>{submitting ? 'Sending Inquiry…' : 'Submit Inquiry'}</span>
             <ArrowRight aria-hidden="true" />
           </button>
         </form>

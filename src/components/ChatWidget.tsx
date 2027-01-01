@@ -6,7 +6,6 @@ import {
   Mic,
   RotateCcw,
   Send,
-  Sparkles,
   Square,
   X,
 } from 'lucide-react';
@@ -19,6 +18,7 @@ import {
 
 interface ChatWidgetProps {
   onOpenContact: (topic?: string) => void;
+  onNavigateHome?: (hash?: string) => void;
 }
 
 const STARTER_PROMPTS = [
@@ -152,7 +152,7 @@ function getSpeechRecognitionCtor(): SpeechRecognitionCtor | null {
   return win.SpeechRecognition ?? win.webkitSpeechRecognition ?? null;
 }
 
-export function ChatWidget({ onOpenContact }: ChatWidgetProps) {
+export function ChatWidget({ onOpenContact, onNavigateHome }: ChatWidgetProps) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
   const [input, setInput] = useState('');
@@ -183,13 +183,19 @@ export function ChatWidget({ onOpenContact }: ChatWidgetProps) {
   };
 
   useEffect(() => {
+    let focusTimer: number | null = null;
     if (open) {
       setHasOpenedOnce(true);
-      window.setTimeout(() => inputRef.current?.focus(), 140);
+      focusTimer = window.setTimeout(() => inputRef.current?.focus(), 140);
     } else {
       stopListening();
       setVoiceNotice(null);
     }
+    return () => {
+      if (focusTimer !== null) {
+        window.clearTimeout(focusTimer);
+      }
+    };
   }, [open]);
 
   useEffect(() => {
@@ -278,7 +284,11 @@ export function ChatWidget({ onOpenContact }: ChatWidgetProps) {
     if (link.href) {
       setOpen(false);
       const target = document.querySelector(link.href);
-      target?.scrollIntoView({ behavior: 'smooth' });
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      } else if (onNavigateHome && link.href.startsWith('#')) {
+        onNavigateHome(link.href);
+      }
     }
   };
 
@@ -363,7 +373,13 @@ export function ChatWidget({ onOpenContact }: ChatWidgetProps) {
           <header className="zenx-chat-header">
             <div className="zenx-chat-brand">
               <div className="zenx-chat-avatar" aria-hidden="true">
-                <Sparkles size={17} strokeWidth={2} />
+                <img
+                  src="/images/digitalzenx-x-mark.png"
+                  alt=""
+                  width={26}
+                  height={26}
+                  className="zenx-chat-avatar-img"
+                />
               </div>
               <div>
                 <h2 className="zenx-chat-title">ZenX AI Assistant</h2>

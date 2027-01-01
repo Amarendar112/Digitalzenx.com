@@ -1,20 +1,38 @@
+import { type MouseEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { BRAND_CONFIG } from '../data/siteData';
 import { BrandLogo } from './BrandLogo';
+import type { LegalDocType } from './LegalPage';
 
 interface FooterProps {
   onOpenContact: (topic?: string) => void;
+  onNavigateHome?: (hash?: string) => void;
+  onNavigateLegal?: (doc: LegalDocType) => void;
 }
 
-export function Footer({ onOpenContact }: FooterProps) {
+export function Footer({ onOpenContact, onNavigateHome, onNavigateLegal }: FooterProps) {
   const year = new Date().getFullYear();
+
+  const handleHashLink = (event: MouseEvent<HTMLAnchorElement>, hash: string) => {
+    if (onNavigateHome) {
+      event.preventDefault();
+      onNavigateHome(hash);
+    }
+  };
+
+  const handleLegalLink = (event: MouseEvent<HTMLAnchorElement>, doc: LegalDocType) => {
+    if (onNavigateLegal) {
+      event.preventDefault();
+      onNavigateLegal(doc);
+    }
+  };
 
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-grid">
           <div className="footer-col footer-col--brand">
-            <a href="#home" aria-label="DigitalZenX Home">
+            <a href="#home" aria-label="DigitalZenX Home" onClick={(e) => handleHashLink(e, '#home')}>
               <BrandLogo />
             </a>
             <p className="footer-brand-desc">{BRAND_CONFIG.description}</p>
@@ -24,31 +42,31 @@ export function Footer({ onOpenContact }: FooterProps) {
           <div className="footer-col">
             <h3>Services</h3>
             <ul className="footer-links">
-              <li><a href="#capabilities">Digital Marketing</a></li>
-              <li><a href="#capabilities">SEO &amp; GEO</a></li>
-              <li><a href="#capabilities">Software Development</a></li>
-              <li><a href="#ai-solutions">AI Automation</a></li>
-              <li><a href="#capabilities">CRM Solutions</a></li>
+              <li><a href="#capabilities" onClick={(e) => handleHashLink(e, '#capabilities')}>Digital Marketing</a></li>
+              <li><a href="#capabilities" onClick={(e) => handleHashLink(e, '#capabilities')}>SEO &amp; GEO</a></li>
+              <li><a href="#capabilities" onClick={(e) => handleHashLink(e, '#capabilities')}>Software Development</a></li>
+              <li><a href="#ai-solutions" onClick={(e) => handleHashLink(e, '#ai-solutions')}>AI Automation</a></li>
+              <li><a href="#capabilities" onClick={(e) => handleHashLink(e, '#capabilities')}>CRM Solutions</a></li>
             </ul>
           </div>
 
           <div className="footer-col">
             <h3>Solutions</h3>
             <ul className="footer-links">
-              <li><a href="#ai-solutions">AI Agents</a></li>
-              <li><a href="#ai-solutions">AI Chatbots</a></li>
-              <li><a href="#ai-solutions">WhatsApp Automation</a></li>
-              <li><a href="#ai-solutions">Workflow Automation</a></li>
-              <li><a href="#capabilities">Custom Software</a></li>
+              <li><a href="#ai-solutions" onClick={(e) => handleHashLink(e, '#ai-solutions')}>AI Agents</a></li>
+              <li><a href="#ai-solutions" onClick={(e) => handleHashLink(e, '#ai-solutions')}>AI Chatbots</a></li>
+              <li><a href="#ai-solutions" onClick={(e) => handleHashLink(e, '#ai-solutions')}>WhatsApp Automation</a></li>
+              <li><a href="#ai-solutions" onClick={(e) => handleHashLink(e, '#ai-solutions')}>Workflow Automation</a></li>
+              <li><a href="#capabilities" onClick={(e) => handleHashLink(e, '#capabilities')}>Custom Software</a></li>
             </ul>
           </div>
 
           <div className="footer-col">
             <h3>Company</h3>
             <ul className="footer-links">
-              <li><a href="#about">About Us</a></li>
-              <li><a href="#portfolio">Our Work</a></li>
-              <li><a href="#industries">Industries</a></li>
+              <li><a href="#about" onClick={(e) => handleHashLink(e, '#about')}>About Us</a></li>
+              <li><a href="#portfolio" onClick={(e) => handleHashLink(e, '#portfolio')}>Our Work</a></li>
+              <li><a href="#industries" onClick={(e) => handleHashLink(e, '#industries')}>Industries</a></li>
               <li>
                 <a
                   href="#contact"
@@ -81,13 +99,19 @@ export function Footer({ onOpenContact }: FooterProps) {
                 <a href={`mailto:${BRAND_CONFIG.contact.email}`}>
                   {BRAND_CONFIG.contact.email}
                 </a>
-                {!BRAND_CONFIG.contact.emailVerified && (
-                  <span className="footer-contact-note">Configurable placeholder email</span>
-                )}
+                <span className="footer-contact-note">General Inquiries</span>
               </li>
               <li className="footer-contact-item">
-                Phone: {BRAND_CONFIG.contact.phoneLabel}
-                <span className="footer-contact-note">Update in siteData.ts</span>
+                <a href={`mailto:${BRAND_CONFIG.contact.projectsEmail}`}>
+                  {BRAND_CONFIG.contact.projectsEmail}
+                </a>
+                <span className="footer-contact-note">Projects &amp; Proposals</span>
+              </li>
+              <li className="footer-contact-item">
+                <a href={`mailto:${BRAND_CONFIG.contact.supportEmail}`}>
+                  {BRAND_CONFIG.contact.supportEmail}
+                </a>
+                <span className="footer-contact-note">Client Support</span>
               </li>
               <li className="footer-contact-item">
                 {BRAND_CONFIG.contact.addressLabel}
@@ -117,9 +141,21 @@ export function Footer({ onOpenContact }: FooterProps) {
           </ul>
 
           <ul className="footer-legal" aria-label="Legal links">
-            <li><a href="#faq">Privacy Policy</a></li>
-            <li><a href="#faq">Terms &amp; Conditions</a></li>
-            <li><a href="#faq">Cookie Policy</a></li>
+            <li>
+              <a href="/privacy-policy" onClick={(e) => handleLegalLink(e, 'privacy-policy')}>
+                Privacy Policy
+              </a>
+            </li>
+            <li>
+              <a href="/terms" onClick={(e) => handleLegalLink(e, 'terms')}>
+                Terms &amp; Conditions
+              </a>
+            </li>
+            <li>
+              <a href="/cookie-policy" onClick={(e) => handleLegalLink(e, 'cookie-policy')}>
+                Cookie Policy
+              </a>
+            </li>
           </ul>
         </div>
       </div>

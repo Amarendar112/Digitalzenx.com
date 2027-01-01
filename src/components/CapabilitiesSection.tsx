@@ -30,7 +30,8 @@ export function CapabilitiesSection({ onOpenContact }: CapabilitiesSectionProps)
             <div>
               <p className="eyebrow">Core Capabilities</p>
               <h2 className="section-title">
-                Everything You Need to Grow, Build and Automate.
+                Everything You Need to Grow, Build and{' '}
+                <span className="title-accent">Automate.</span>
               </h2>
             </div>
             <p className="section-lead">

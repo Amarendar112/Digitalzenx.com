@@ -19,7 +19,7 @@ export function AiSearchSection({ onOpenFullPage, onOpenContact }: AiSearchSecti
                 Unified AI Search
               </p>
               <h2 id="ai-search-heading" className="ais-heading">
-                DigitalZenX AI Search
+                DigitalZenX AI <span className="title-accent">Search</span>
               </h2>
             </div>
             <p className="ais-lead">

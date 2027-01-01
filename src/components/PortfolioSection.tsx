@@ -88,7 +88,10 @@ export function PortfolioSection({ onOpenContact }: PortfolioSectionProps) {
                 <span className="portfolio-eyebrow-line" aria-hidden="true" />
                 Portfolio &amp; Capabilities
               </p>
-              <h2 className="portfolio-title">Turning Ideas Into Digital Impact.</h2>
+              <h2 className="portfolio-title">
+                Turning Ideas Into Digital{' '}
+                <span className="title-accent">Impact.</span>
+              </h2>
             </div>
 
             <div className="portfolio-header-right">

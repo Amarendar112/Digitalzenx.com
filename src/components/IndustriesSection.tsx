@@ -19,7 +19,8 @@ export function IndustriesSection({ onOpenContact }: IndustriesSectionProps) {
             <div>
               <p className="eyebrow">Industries We Serve</p>
               <h2 className="section-title">
-                Technology and Growth Solutions Across Industries.
+                Technology and Growth Solutions Across{' '}
+                <span className="title-accent">Industries.</span>
               </h2>
             </div>
             <p className="section-lead">
@@ -55,9 +56,14 @@ export function IndustriesSection({ onOpenContact }: IndustriesSectionProps) {
           >
             <div className="industry-spotlight-media">
               <img
-                src="/images/industry-showcase.jpg"
-                alt="Modern enterprise innovation campus atrium"
+                key={activeIndustry.id}
+                src={activeIndustry.image}
+                alt={activeIndustry.imageAlt}
+                width={1200}
+                height={675}
                 loading="lazy"
+                decoding="async"
+                className="industry-spotlight-img"
               />
             </div>
 

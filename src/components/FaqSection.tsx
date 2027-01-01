@@ -14,7 +14,8 @@ export function FaqSection({ onOpenContact }: FaqSectionProps) {
           <MotionReveal>
             <p className="eyebrow">Frequently Asked Questions</p>
             <h2 id="faq-heading" className="section-title">
-              Everything You Need to Know About DigitalZenX.
+              Everything You Need to Know About{' '}
+              <span className="title-accent">DigitalZenX.</span>
             </h2>
             <p className="section-lead">
               Direct answers on how we work across digital marketing, software engineering, and AI
