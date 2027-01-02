@@ -6,7 +6,7 @@ export function BrandLogo({ showSubline = false }: BrandLogoProps) {
   return (
     <span className="brand-link">
       <img
-        src="/images/digitalzenx-logo.png"
+        src="/images/digitalzenx-dx-logo.png"
         alt="DigitalZenX"
         width={960}
         height={135}

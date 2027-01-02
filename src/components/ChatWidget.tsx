@@ -374,7 +374,7 @@ export function ChatWidget({ onOpenContact, onNavigateHome }: ChatWidgetProps) {
             <div className="zenx-chat-brand">
               <div className="zenx-chat-avatar" aria-hidden="true">
                 <img
-                  src="/images/digitalzenx-x-mark.png"
+                  src="/images/digitalzenx-dx-mark.png"
                   alt=""
                   width={26}
                   height={26}
