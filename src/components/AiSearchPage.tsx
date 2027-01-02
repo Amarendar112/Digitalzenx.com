@@ -20,12 +20,6 @@ interface AiSearchPageProps {
   onOpenContact: (topic?: string) => void;
 }
 
-const SAMPLE_SITES = [
-  'https://www.lapicasso.in/',
-  'https://digitalzenx.com/',
-  'https://example.com/',
-];
-
 export function AiSearchPage({ initialQuery = '', onBackHome, onOpenContact }: AiSearchPageProps) {
   const [urlInput, setUrlInput] = useState(
     initialQuery && initialQuery.includes('.') ? initialQuery : '',
@@ -188,21 +182,6 @@ export function AiSearchPage({ initialQuery = '', onBackHome, onOpenContact }: A
                 <ArrowRight size={16} aria-hidden="true" />
               </button>
             </form>
-
-            <div className="ge-samples">
-              <span className="ge-samples-label">Try a public website:</span>
-              {SAMPLE_SITES.map((site) => (
-                <button
-                  key={site}
-                  type="button"
-                  className="ge-sample-chip"
-                  disabled={submitting || isRunning}
-                  onClick={() => void handleAnalyze(site)}
-                >
-                  {site.replace(/^https?:\/\/(?:www\.)?/, '').replace(/\/$/, '')}
-                </button>
-              ))}
-            </div>
 
             {error && (
               <div className="ge-error-banner" role="alert">
