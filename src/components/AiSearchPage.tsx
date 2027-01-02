@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
-  Clock,
   Globe,
   LayoutTemplate,
   ShieldCheck,
@@ -11,12 +10,8 @@ import {
 } from 'lucide-react';
 import { GrowthProgressStepper } from './growth-engine/GrowthProgressStepper';
 import { GrowthReportView } from './growth-engine/GrowthReportView';
-import type { GrowthReport, RecentGrowthReportSummary } from '../types/growthEngine';
-import {
-  fetchGrowthJob,
-  fetchRecentGrowthReports,
-  submitGrowthAnalysis,
-} from '../utils/growthEngineClient';
+import type { GrowthReport } from '../types/growthEngine';
+import { fetchGrowthJob, submitGrowthAnalysis } from '../utils/growthEngineClient';
 import '../styles/growthEngine.css';
 
 interface AiSearchPageProps {
@@ -38,7 +33,6 @@ export function AiSearchPage({ initialQuery = '', onBackHome, onOpenContact }: A
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [activeReport, setActiveReport] = useState<GrowthReport | null>(null);
-  const [recentReports, setRecentReports] = useState<RecentGrowthReportSummary[]>([]);
 
   const pollTimerRef = useRef<number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -63,7 +57,6 @@ export function AiSearchPage({ initialQuery = '', onBackHome, onOpenContact }: A
   }, [initialQuery]);
 
   useEffect(() => {
-    void fetchRecentGrowthReports().then(setRecentReports);
     return () => stopPolling();
   }, []);
 
@@ -77,7 +70,6 @@ export function AiSearchPage({ initialQuery = '', onBackHome, onOpenContact }: A
       setActiveReport(data);
 
       if (data.status === 'Completed') {
-        void fetchRecentGrowthReports().then(setRecentReports);
         return;
       }
       if (data.status === 'Failed') {
@@ -132,25 +124,6 @@ export function AiSearchPage({ initialQuery = '', onBackHome, onOpenContact }: A
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     void handleAnalyze(urlInput);
-  };
-
-  const handleOpenRecent = async (reportId: string) => {
-    stopPolling();
-    const seq = requestSeqRef.current;
-    const controller = new AbortController();
-    abortRef.current = controller;
-    setError(null);
-    try {
-      const data = await fetchGrowthJob(reportId, controller.signal);
-      if (seq !== requestSeqRef.current) return;
-      setActiveReport(data);
-      setUrlInput(data.normalizedUrl);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch (err) {
-      if (err instanceof DOMException && err.name === 'AbortError') return;
-      if (seq !== requestSeqRef.current) return;
-      setError(err instanceof Error ? err.message : 'Could not open saved report.');
-    }
   };
 
   const handleNewAudit = () => {
@@ -251,63 +224,32 @@ export function AiSearchPage({ initialQuery = '', onBackHome, onOpenContact }: A
             )}
 
             {!isRunning && (
-              <>
-                <div className="ge-feature-strip">
-                  <div className="ge-feature-card">
-                    <TrendingUp size={20} aria-hidden="true" />
-                    <h3>Homepage SEO &amp; Speed</h3>
-                    <p>
-                      Homepage-only crawl, transparent Technical SEO scoring, and separate Mobile
-                      &amp; Desktop Lighthouse audits.
-                    </p>
-                  </div>
-                  <div className="ge-feature-card">
-                    <ShieldCheck size={20} aria-hidden="true" />
-                    <h3>Security &amp; Threat Checks</h3>
-                    <p>
-                      HTTPS, HTTP security headers, mixed content, obfuscated scripts, DNS, and
-                      public malware reputation checks.
-                    </p>
-                  </div>
-                  <div className="ge-feature-card">
-                    <LayoutTemplate size={20} aria-hidden="true" />
-                    <h3>Redesign &amp; 60-Day Plan</h3>
-                    <p>
-                      Interactive Mobile &amp; Desktop Before-and-After preview plus a prioritized
-                      60-day execution roadmap.
-                    </p>
-                  </div>
+              <div className="ge-feature-strip">
+                <div className="ge-feature-card">
+                  <TrendingUp size={20} aria-hidden="true" />
+                  <h3>Homepage SEO &amp; Speed</h3>
+                  <p>
+                    Homepage-only crawl, transparent Technical SEO scoring, and separate Mobile
+                    &amp; Desktop Lighthouse audits.
+                  </p>
                 </div>
-
-                {recentReports.length > 0 && (
-                  <section className="ge-recent-wrap">
-                    <h2 className="ge-recent-title">
-                      <Clock size={16} aria-hidden="true" />
-                      <span>Recent Completed Audits</span>
-                    </h2>
-                    <div className="ge-recent-grid">
-                      {recentReports.map((item) => (
-                        <button
-                          key={item.id}
-                          type="button"
-                          className="ge-recent-card"
-                          onClick={() => void handleOpenRecent(item.id)}
-                        >
-                          <div className="ge-recent-top">
-                            <strong>
-                              {item.url.replace(/^https?:\/\/(?:www\.)?/, '').replace(/\/$/, '')}
-                            </strong>
-                            <span className="ge-recent-score">
-                              {item.overallScore !== null ? `${item.overallScore}/100` : 'N/A'}
-                            </span>
-                          </div>
-                          <span className="ge-recent-sec">{item.securityStatus ?? 'Checked'}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </section>
-                )}
-              </>
+                <div className="ge-feature-card">
+                  <ShieldCheck size={20} aria-hidden="true" />
+                  <h3>Security &amp; Threat Checks</h3>
+                  <p>
+                    HTTPS, HTTP security headers, mixed content, obfuscated scripts, DNS, and
+                    public malware reputation checks.
+                  </p>
+                </div>
+                <div className="ge-feature-card">
+                  <LayoutTemplate size={20} aria-hidden="true" />
+                  <h3>Redesign &amp; 60-Day Plan</h3>
+                  <p>
+                    Interactive Mobile &amp; Desktop Before-and-After preview plus a prioritized
+                    60-day execution roadmap.
+                  </p>
+                </div>
+              </div>
             )}
           </>
         ) : (

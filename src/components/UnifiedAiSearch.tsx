@@ -4,24 +4,17 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  Clock,
   ExternalLink,
   Globe,
-  History,
   Mic,
   Search,
   Sparkles,
   Square,
-  Trash2,
 } from 'lucide-react';
 import {
   AiSearchError,
-  appendSearchHistory,
-  clearSearchHistory,
-  loadSearchHistory,
   runAiSearch,
   type AiSearchResult,
-  type SearchHistoryItem,
   type SearchHistoryMessage,
 } from '../utils/aiSearchClient';
 
@@ -164,7 +157,6 @@ export function UnifiedAiSearch({
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<AiSearchResult | null>(null);
   const [thread, setThread] = useState<SearchHistoryMessage[]>([]);
-  const [history, setHistory] = useState<SearchHistoryItem[]>(() => loadSearchHistory());
   const [isListening, setIsListening] = useState(false);
   const [voiceNotice, setVoiceNotice] = useState<string | null>(null);
 
@@ -274,7 +266,6 @@ export function UnifiedAiSearch({
     try {
       const response = await runAiSearch(cleaned, contextHistory);
       setResult(response);
-      setHistory(appendSearchHistory(response));
 
       setThread(
         [
@@ -304,11 +295,6 @@ export function UnifiedAiSearch({
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     void executeSearch(query, false);
-  };
-
-  const handleClearHistory = () => {
-    clearSearchHistory();
-    setHistory([]);
   };
 
   return (
@@ -444,13 +430,12 @@ export function UnifiedAiSearch({
         </div>
       )}
 
-      {/* Main Results Grid */}
-      {(result || history.length > 0) && !loading && (
-        <div className={`ais-content-grid${history.length === 0 ? ' is-single' : ''}`}>
+      {/* Main Results Grid (history hidden publicly until CRM integration) */}
+      {result && !loading && (
+        <div className="ais-content-grid is-single">
           {/* Primary AI Answer & Grounded Sources */}
           <div className="ais-main-col">
-            {result ? (
-              <article className="ais-result-card" aria-live="polite">
+            <article className="ais-result-card" aria-live="polite">
                 <header className="ais-result-header">
                   <div className="ais-result-badges">
                     <span
@@ -563,59 +548,7 @@ export function UnifiedAiSearch({
                   )}
                 </footer>
               </article>
-            ) : (
-              <div className="ais-empty-prompt">
-                <Sparkles size={22} aria-hidden="true" />
-                <p>
-                  Enter any question above or pick an example to search with{' '}
-                  <strong>DigitalZenX AI Search</strong>.
-                </p>
-              </div>
-            )}
           </div>
-
-          {/* Shared Search History Sidebar */}
-          {history.length > 0 && (
-            <aside className="ais-history-card" aria-label="Recent AI searches">
-              <div className="ais-history-head">
-                <span className="ais-history-title">
-                  <History size={15} aria-hidden="true" />
-                  Recent Searches
-                </span>
-                <button
-                  type="button"
-                  className="ais-history-clear"
-                  onClick={handleClearHistory}
-                  title="Clear search history"
-                >
-                  <Trash2 size={13} aria-hidden="true" />
-                  <span>Clear</span>
-                </button>
-              </div>
-
-              <ul className="ais-history-list">
-                {history.map((item) => (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      className="ais-history-item"
-                      onClick={() => void executeSearch(item.query, false)}
-                    >
-                      <Clock size={13} className="ais-history-clock" aria-hidden="true" />
-                      <div className="ais-history-text">
-                        <span className="ais-history-query">{item.query}</span>
-                        <span className="ais-history-meta">
-                          {item.grounded
-                            ? `${item.sourceCount} web source${item.sourceCount === 1 ? '' : 's'}`
-                            : 'AI answer'}
-                        </span>
-                      </div>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </aside>
-          )}
         </div>
       )}
     </div>

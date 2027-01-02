@@ -1501,7 +1501,13 @@ export default {
       return jsonResponse(report, 200, corsHeaders);
     }
 
+    // Protected for future CRM/admin use — never expose audit history publicly
     if (request.method === 'GET' && pathname === '/api/growth/reports') {
+      const adminToken = env.ADMIN_USAGE_TOKEN?.trim();
+      const authHeader = request.headers.get('Authorization') ?? '';
+      if (!adminToken || authHeader !== `Bearer ${adminToken}`) {
+        return jsonResponse({ error: 'Not found' }, 404, corsHeaders);
+      }
       const reports = await listRecentGrowthReports(env);
       return jsonResponse({ reports }, 200, corsHeaders);
     }
