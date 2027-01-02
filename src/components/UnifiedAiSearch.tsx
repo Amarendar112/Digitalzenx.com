@@ -21,7 +21,6 @@ import {
 interface UnifiedAiSearchProps {
   variant: 'section' | 'page';
   initialQuery?: string;
-  onOpenFullPage?: (query?: string) => void;
   onOpenContact?: (topic?: string) => void;
 }
 
@@ -149,7 +148,6 @@ function getSpeechRecognitionCtor(): SpeechRecognitionCtor | null {
 export function UnifiedAiSearch({
   variant,
   initialQuery = '',
-  onOpenFullPage,
   onOpenContact,
 }: UnifiedAiSearchProps) {
   const [query, setQuery] = useState(initialQuery);
@@ -352,8 +350,8 @@ export function UnifiedAiSearch({
           className="ais-search-submit"
           disabled={loading || query.trim().length < 2}
         >
-          <Sparkles size={15} strokeWidth={2.1} aria-hidden="true" />
-          <span>{loading ? 'Searching…' : 'AI Search'}</span>
+          <span>{loading ? 'Searching…' : 'Search'}</span>
+          <ArrowRight size={15} strokeWidth={2.1} aria-hidden="true" />
         </button>
       </form>
 
@@ -378,7 +376,7 @@ export function UnifiedAiSearch({
         </div>
       )}
 
-      {/* Example chips + optional full-page switch */}
+      {/* Example chips */}
       <div className="ais-meta-bar">
         <div className="ais-chips" aria-label="Example searches">
           {EXAMPLE_QUERIES.map((example) => (
@@ -393,17 +391,6 @@ export function UnifiedAiSearch({
             </button>
           ))}
         </div>
-
-        {variant === 'section' && onOpenFullPage && (
-          <button
-            type="button"
-            className="ais-fullpage-btn"
-            onClick={() => onOpenFullPage(result?.query || query)}
-          >
-            <span>Open Full Page</span>
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </button>
-        )}
       </div>
 
       {/* Error State */}
