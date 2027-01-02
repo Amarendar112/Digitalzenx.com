@@ -8,7 +8,7 @@ interface AiSolutionsSectionProps {
 
 export function AiSolutionsSection({ onOpenContact }: AiSolutionsSectionProps) {
   return (
-    <section id="ai-solutions" className="section section-midnight">
+    <section id="ai-solutions" className="section ai-section-clean">
       <div className="container">
         <MotionReveal>
           <div className="section-header section-header--split">
@@ -39,6 +39,11 @@ export function AiSolutionsSection({ onOpenContact }: AiSolutionsSectionProps) {
                 Every agent, WhatsApp workflow, and CRM integration is architected with clear
                 business rules, structured data flows, and human oversight where judgment matters.
               </p>
+              <ul className="ai-visual-points">
+                <li>Clear business rules &amp; fallback handling</li>
+                <li>Human oversight for critical decisions</li>
+                <li>Direct sync with CRM, email &amp; WhatsApp</li>
+              </ul>
             </div>
           </div>
 
@@ -55,7 +60,7 @@ export function AiSolutionsSection({ onOpenContact }: AiSolutionsSectionProps) {
                   <div className="ai-row-action">
                     <button
                       type="button"
-                      className="text-link text-link--dark"
+                      className="text-link text-link--light"
                       aria-label={`Learn more about ${solution.title}`}
                       onClick={() => onOpenContact(solution.title)}
                     >
