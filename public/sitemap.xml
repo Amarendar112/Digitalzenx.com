@@ -49,6 +49,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://digitalzenx.com/ai/industries.md</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://digitalzenx.com/ai/about-founder.md</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://digitalzenx.com/ai/faq.md</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>

@@ -21,6 +21,8 @@ DigitalZenX serves businesses, startups, and growing brands across India and int
 ## AI Knowledge Base
 - [Company Profile](https://digitalzenx.com/ai/company-profile.md): Verified background, footprint, founder, leadership philosophy, and contact details.
 - [Services](https://digitalzenx.com/ai/services.md): Complete breakdown of Digital Marketing, Software Engineering, AI & Automation, and industries served.
+- [Industries Served](https://digitalzenx.com/ai/industries.md): Solutions tailored across 10 core sectors including Healthcare, Real Estate, E-commerce, Education, and Manufacturing.
+- [Founder Profile](https://digitalzenx.com/ai/about-founder.md): Verified profile of Founder Yelender Jalthari.
 - [FAQ](https://digitalzenx.com/ai/faq.md): Direct answers to common customer questions.
 - [Full Knowledge Resource](https://digitalzenx.com/llms-full.txt): Combined plain-text reference for AI assistants and answer engines.
 
