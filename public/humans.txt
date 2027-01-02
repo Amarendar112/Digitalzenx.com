@@ -1,0 +1,19 @@
+/* TEAM */
+Company: DigitalZenX
+Tagline: Innovate. Automate. Accelerate.
+Founder: Yelender Jalthari (8 Years in Digital Marketing)
+Location: Warangal & Hyderabad, Telangana, India (Office: Warangal)
+Markets: India & International Markets
+Website: https://digitalzenx.com/
+
+/* CONTACT */
+General Inquiries: info@digitalzenx.com
+Projects & Proposals: projects@digitalzenx.com
+Client Support: support@digitalzenx.com
+
+/* SITE */
+Last update: 2027-01-02
+Language: English
+Standards: HTML5, CSS3, TypeScript, React, Vite
+Hosting: Cloudflare (Edge Static Assets + Workers + D1)
+Email Delivery: Hostinger Business Email API

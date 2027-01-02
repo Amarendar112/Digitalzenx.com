@@ -1,0 +1,30 @@
+# DigitalZenX
+
+> DigitalZenX combines digital marketing expertise, modern software engineering, and intelligent AI automation to help ambitious businesses innovate, automate, and accelerate growth.
+
+DigitalZenX serves businesses, startups, and growing brands across India and international markets. With experience gained in Bengaluru, operations are based in Warangal and Hyderabad, Telangana, India (office in Warangal).
+
+- Website: https://digitalzenx.com/
+- Founder: Yelender Jalthari (8 Years in Digital Marketing)
+- Tagline: Innovate. Automate. Accelerate.
+- General Inquiries: info@digitalzenx.com
+- Projects & Proposals: projects@digitalzenx.com
+- Client Support: support@digitalzenx.com
+
+## Primary Pages
+- [Homepage](https://digitalzenx.com/): Overview of DigitalZenX capabilities, industries, portfolio, leadership, and inquiry contact.
+- [DigitalZenX AI Growth Engine](https://digitalzenx.com/ai-search): Homepage-only website intelligence, SEO, mobile & desktop performance, security assessment, redesign preview, and 60-day roadmap tool.
+- [Privacy Policy & DPDP Act 2023](https://digitalzenx.com/privacy-policy): Data handling, DPDP Act 2023 compliance, Data Principal rights, and Grievance Officer contact.
+- [Terms & Conditions](https://digitalzenx.com/terms): Acceptable use, service disclaimers, IP, and Telangana, India jurisdiction.
+- [Cookie Policy](https://digitalzenx.com/cookie-policy): Transparent summary of browser storage and security caching.
+
+## AI Knowledge Base
+- [Company Profile](https://digitalzenx.com/ai/company-profile.md): Verified background, footprint, founder, leadership philosophy, and contact details.
+- [Services](https://digitalzenx.com/ai/services.md): Complete breakdown of Digital Marketing, Software Engineering, AI & Automation, and industries served.
+- [FAQ](https://digitalzenx.com/ai/faq.md): Direct answers to common customer questions.
+- [Full Knowledge Resource](https://digitalzenx.com/llms-full.txt): Combined plain-text reference for AI assistants and answer engines.
+
+## Metadata & Security
+- [Sitemap](https://digitalzenx.com/sitemap.xml)
+- [Security Contact](https://digitalzenx.com/.well-known/security.txt)
+- [Humans](https://digitalzenx.com/humans.txt)

@@ -1,0 +1,30 @@
+# DigitalZenX — robots.txt (https://digitalzenx.com/robots.txt)
+User-agent: *
+Allow: /
+
+# Major AI & Search Crawlers (explicitly welcomed for public pages & /ai/ knowledge base)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Sitemap & AI Discovery Resources
+Sitemap: https://digitalzenx.com/sitemap.xml
+# LLMs: https://digitalzenx.com/llms.txt
+# LLMs-Full: https://digitalzenx.com/llms-full.txt

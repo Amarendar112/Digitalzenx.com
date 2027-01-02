@@ -1,0 +1,7 @@
+# DigitalZenX Security Policy (RFC 9116)
+Contact: mailto:info@digitalzenx.com
+Contact: mailto:support@digitalzenx.com
+Expires: 2028-01-02T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://digitalzenx.com/.well-known/security.txt
+Policy: https://digitalzenx.com/privacy-policy
