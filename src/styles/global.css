@@ -2032,27 +2032,37 @@ ol {
   display: flex;
   align-items: center;
   justify-content: center;
+  --nf-card-w: clamp(235px, 20vw, 288px);
+  --nf-card-gap: clamp(24px, 2.2vw, 38px);
+  --nf-step: calc(var(--nf-card-w) + var(--nf-card-gap));
 }
 
-.nf-spot-item {
+.nf-conveyor-track {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: clamp(235px, 20vw, 288px);
-  --step-x: clamp(255px, 22vw, 326px);
-  transform: translate(calc(-50% + var(--offset) * var(--step-x)), -50%);
-  opacity: 1;
-  z-index: calc(10 - var(--abs-offset));
-  transition:
-    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 450ms ease,
-    filter 420ms ease;
-  will-change: transform, opacity;
+  display: flex;
+  align-items: center;
+  gap: var(--nf-card-gap);
+  /* Center exactly the card at --active-track; every step moves smoothly LEFT in one direction! */
+  transform: translate(
+    calc(-1 * (var(--active-track) * var(--nf-step) + var(--nf-card-w) / 2)),
+    -50%
+  );
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
-.nf-spot-item.is-hidden {
-  opacity: 0;
-  pointer-events: none;
+.nf-conveyor-track.is-instant {
+  transition: none !important;
+}
+
+.nf-spot-item {
+  position: relative;
+  flex: 0 0 var(--nf-card-w);
+  width: var(--nf-card-w);
+  opacity: 1;
+  transition: filter 420ms ease;
 }
 
 /* Darken background cards when the front center preview opens (exact Netflix focus effect) */
@@ -2650,11 +2660,8 @@ ol {
 @media (max-width: 1180px) {
   .nf-spotlight-stage {
     height: 310px;
-  }
-
-  .nf-spot-item {
-    width: 225px;
-    --step-x: 245px;
+    --nf-card-w: 225px;
+    --nf-card-gap: 20px;
   }
 
   .nf-center-preview {
@@ -2665,11 +2672,8 @@ ol {
 @media (max-width: 640px) {
   .nf-spotlight-stage {
     height: 290px;
-  }
-
-  .nf-spot-item {
-    width: 190px;
-    --step-x: 205px;
+    --nf-card-w: 190px;
+    --nf-card-gap: 15px;
   }
 
   .nf-center-preview {
@@ -2682,6 +2686,7 @@ ol {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .nf-conveyor-track,
   .nf-spot-item,
   .nf-stage-dimmer,
   .nf-center-preview,
