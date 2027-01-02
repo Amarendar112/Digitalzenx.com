@@ -53,7 +53,8 @@ interface ChallengesSectionProps {
   onOpenContact?: (topic?: string) => void;
 }
 
-function NetflixRankNumber({ rank }: { rank: number }) {
+function NetflixRankNumber({ rank, idPrefix }: { rank: number; idPrefix: string }) {
+  const gradId = `nfRankGrad-${idPrefix}-${rank}`;
   return (
     <svg
       className="nf-rank-svg"
@@ -61,11 +62,19 @@ function NetflixRankNumber({ rank }: { rank: number }) {
       aria-hidden="true"
       focusable="false"
     >
+      <defs>
+        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#cbd5e1" />
+          <stop offset="55%" stopColor="#e2e8f0" />
+          <stop offset="100%" stopColor="#f1f5f9" />
+        </linearGradient>
+      </defs>
       <text
         x="50%"
         y="94%"
         textAnchor="middle"
         className="nf-rank-text"
+        fill={`url(#${gradId})`}
       >
         {rank}
       </text>
@@ -137,65 +146,70 @@ export function ChallengesSection({ onOpenContact }: ChallengesSectionProps) {
             onClick={() => setUserPaused((prev) => !prev)}
           >
             {userPaused ? (
-              <Play size={13} fill="currentColor" aria-hidden="true" />
+              <Play size={12} fill="currentColor" aria-hidden="true" />
             ) : (
-              <Pause size={13} aria-hidden="true" />
+              <Pause size={12} aria-hidden="true" />
             )}
             <span>{userPaused ? 'Play' : 'Pause'}</span>
           </button>
         </div>
+      </div>
 
-        <div
-          className="nf-row-scroller"
-          role="region"
-          aria-label="Top business challenges"
-          onMouseEnter={() => setIsHovering(true)}
-          onMouseLeave={() => setIsHovering(false)}
-        >
-          <div className={`nf-challenges-track ${isPaused ? 'is-paused' : ''}`}>
-            {[0, 1].map((dupIndex) => (
-              <ol
-                key={dupIndex}
-                className={`nf-top-row${dupIndex === 1 ? ' is-duplicate' : ''}`}
-                aria-hidden={dupIndex === 1}
-              >
-                {BUSINESS_CHALLENGES.map((item, idx) => {
-                  const rank = idx + 1;
-                  const meta = CHALLENGE_MEDIA[item.id];
+      {/* Full-bleed edge-to-edge seamless looping showcase */}
+      <div
+        className="nf-row-scroller"
+        role="region"
+        aria-label="Top business challenges"
+        onMouseEnter={() => setIsHovering(true)}
+        onMouseLeave={() => setIsHovering(false)}
+      >
+        <div className={`nf-challenges-track ${isPaused ? 'is-paused' : ''}`}>
+          {[0, 1].map((dupIndex) => (
+            <ol
+              key={dupIndex}
+              className={`nf-top-row${dupIndex === 1 ? ' is-duplicate' : ''}`}
+              aria-hidden={dupIndex === 1}
+            >
+              {BUSINESS_CHALLENGES.map((item, idx) => {
+                const rank = idx + 1;
+                const meta = CHALLENGE_MEDIA[item.id];
 
-                  return (
-                    <li key={`${dupIndex}-${item.id}`} className="nf-item">
-                      <div className="nf-rank-wrap">
-                        <NetflixRankNumber rank={rank} />
+                return (
+                  <li key={`${dupIndex}-${item.id}`} className="nf-item">
+                    <div className="nf-rank-wrap">
+                      <NetflixRankNumber rank={rank} idPrefix={String(dupIndex)} />
 
-                        <button
-                          type="button"
-                          className="nf-poster-card"
-                          tabIndex={dupIndex === 1 ? -1 : 0}
-                          aria-label={`${rank}. ${item.title} — View preview and solution details`}
-                          onClick={() => setSelectedItem(item)}
-                        >
-                          <img
-                            src={meta.image}
-                            alt={dupIndex === 1 ? '' : item.title}
-                            className="nf-poster-img"
-                            loading="lazy"
-                            decoding="async"
-                            draggable={false}
-                          />
-                          <span className="nf-poster-scrim" aria-hidden="true" />
-                          <span className="nf-poster-content">
-                            <span className="nf-poster-title">{item.title}</span>
-                            <span className="nf-poster-badge">Solution Available</span>
+                      <button
+                        type="button"
+                        className="nf-poster-card"
+                        tabIndex={dupIndex === 1 ? -1 : 0}
+                        aria-label={`${rank}. ${item.title} — View preview and solution details`}
+                        onClick={() => setSelectedItem(item)}
+                      >
+                        <img
+                          src={meta.image}
+                          alt={dupIndex === 1 ? '' : item.title}
+                          className="nf-poster-img"
+                          loading="lazy"
+                          decoding="async"
+                          draggable={false}
+                        />
+                        <span className="nf-poster-scrim" aria-hidden="true" />
+                        <span className="nf-poster-content">
+                          <span className="nf-poster-kicker">{item.solutionCategory}</span>
+                          <span className="nf-poster-title">{item.title}</span>
+                          <span className="nf-poster-badge">
+                            <span>View Solution</span>
+                            <ArrowRight size={12} aria-hidden="true" />
                           </span>
-                        </button>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
-            ))}
-          </div>
+                        </span>
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          ))}
         </div>
       </div>
 

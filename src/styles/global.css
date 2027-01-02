@@ -1901,13 +1901,14 @@ ol {
   box-shadow: 0 0 0 4px rgba(229, 9, 32, 0.35);
 }
 
-/* Business Challenges Section — Clean Light Theme + Infinite Loop */
+/* Business Challenges Section — Soft Editorial White Theme + Full-Bleed Infinite Loop */
 .nf-challenges-section {
   position: relative;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background:
+    radial-gradient(65% 80% at 50% 45%, #ffffff 0%, #f1f5f9 100%);
   color: #0b1220;
-  padding-block: clamp(3.5rem, 6vw, 5.25rem);
-  border-block: 1px solid rgba(15, 23, 42, 0.08);
+  padding-block: clamp(3.75rem, 6.5vw, 5.5rem);
+  border-block: 1px solid rgba(15, 23, 42, 0.07);
   overflow: hidden;
   z-index: 2;
 }
@@ -1966,18 +1967,19 @@ ol {
 .nf-challenges-pause-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  min-height: 36px;
-  padding: 0.4rem 0.95rem;
+  gap: 0.4rem;
+  min-height: 32px;
+  padding: 0.32rem 0.85rem;
   border-radius: 999px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
-  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  color: #334155;
   font-family: var(--font-body);
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.16);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.12);
   transition: background-color 0.18s, border-color 0.18s, color 0.18s;
 }
 
@@ -1996,15 +1998,15 @@ ol {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding-block: 1.25rem;
-  mask-image: linear-gradient(to right, transparent 0%, #000000 4%, #000000 96%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 4%, #000000 96%, transparent 100%);
+  padding-block: 1.5rem 2rem;
+  mask-image: linear-gradient(to right, transparent 0%, #000000 3%, #000000 97%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 3%, #000000 97%, transparent 100%);
 }
 
 .nf-challenges-track {
   display: flex;
   width: max-content;
-  animation: nfChallengeLoop 28s linear infinite;
+  animation: nfChallengeLoop 30s linear infinite;
   will-change: transform;
 }
 
@@ -2024,15 +2026,15 @@ ol {
 .nf-top-row {
   display: flex;
   align-items: stretch;
-  gap: 1.45rem;
-  padding-right: 1.45rem;
+  gap: 2rem;
+  padding-right: 2rem;
   margin: 0;
   list-style: none;
 }
 
 .nf-item {
   position: relative;
-  flex: 0 0 258px;
+  flex: 0 0 296px;
   min-width: 0;
   z-index: 1;
 }
@@ -2046,54 +2048,53 @@ ol {
   display: flex;
   align-items: flex-end;
   width: 100%;
-  aspect-ratio: 1 / 1.02;
+  aspect-ratio: 1 / 1.04;
 }
 
 .nf-rank-svg {
   position: absolute;
-  left: -4%;
-  bottom: -2%;
-  width: 52%;
+  left: -3%;
+  bottom: -4%;
+  width: 48%;
   height: 92%;
   z-index: 0;
   pointer-events: none;
   overflow: visible;
-  filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.08));
 }
 
 .nf-rank-text {
   font-family: 'Bebas Neue', 'Impact', var(--font-display), sans-serif;
-  font-size: 215px;
+  font-size: 224px;
   font-weight: 400;
-  fill: #ffffff;
-  stroke: #1e293b;
-  stroke-width: 4.5px;
-  paint-order: stroke fill;
-  stroke-linejoin: round;
+  stroke: none;
 }
 
 .nf-poster-card {
   position: relative;
   z-index: 1;
   margin-left: auto;
-  width: 68%;
+  width: 72%;
   aspect-ratio: 2 / 3;
   padding: 0;
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  border-radius: 8px;
-  background: #111827;
-  box-shadow: 0 18px 34px -18px rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  background: #0f172a;
+  box-shadow:
+    0 24px 48px -20px rgba(15, 23, 42, 0.42),
+    0 8px 18px -10px rgba(15, 23, 42, 0.2);
   overflow: hidden;
   cursor: pointer;
   display: block;
   text-align: left;
-  transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+  transition: transform 0.28s var(--ease-out), border-color 0.25s var(--ease-out), box-shadow 0.28s var(--ease-out);
 }
 
 .nf-poster-card:hover {
-  transform: translateY(-6px) scale(1.03);
-  border-color: #e50914;
-  box-shadow: 0 24px 44px -16px rgba(15, 23, 42, 0.55);
+  transform: translateY(-8px) scale(1.025);
+  border-color: rgba(229, 9, 20, 0.72);
+  box-shadow:
+    0 32px 60px -18px rgba(15, 23, 42, 0.52),
+    0 0 0 1px rgba(229, 9, 20, 0.35);
 }
 
 .nf-poster-card:focus-visible {
@@ -2108,6 +2109,11 @@ ol {
   height: 100%;
   object-fit: cover;
   object-position: center 32%;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.nf-poster-card:hover .nf-poster-img {
+  transform: scale(1.05);
 }
 
 .nf-poster-scrim {
@@ -2115,10 +2121,10 @@ ol {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.02) 0%,
-    rgba(0, 0, 0, 0.14) 44%,
-    rgba(0, 0, 0, 0.88) 80%,
-    rgba(0, 0, 0, 0.96) 100%
+    rgba(15, 23, 42, 0.04) 0%,
+    rgba(15, 23, 42, 0.16) 42%,
+    rgba(7, 11, 22, 0.88) 76%,
+    rgba(7, 11, 22, 0.96) 100%
   );
   pointer-events: none;
 }
@@ -2127,37 +2133,56 @@ ol {
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  padding: 0.65rem 0.55rem 0.6rem;
+  padding: 0.95rem 0.9rem 0.9rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.45rem;
 }
 
+.nf-poster-kicker {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.2;
+}
+
 .nf-poster-title {
   font-family: var(--font-display);
-  font-size: clamp(0.76rem, 0.92vw, 0.95rem);
+  font-size: clamp(0.88rem, 1vw, 1.02rem);
   font-weight: 700;
-  line-height: 1.18;
+  line-height: 1.2;
   color: #ffffff;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
 }
 
 .nf-poster-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  padding: 0.28rem 0.35rem;
-  border-radius: 3px;
-  background: #e50914;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
   color: #ffffff;
   font-family: var(--font-body);
-  font-size: clamp(0.6rem, 0.68vw, 0.7rem);
-  font-weight: 700;
+  font-size: 0.68rem;
+  font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1;
   white-space: nowrap;
+  transition: background-color 0.22s, border-color 0.22s, transform 0.22s;
+}
+
+.nf-poster-card:hover .nf-poster-badge {
+  background: #e50914;
+  border-color: #e50914;
 }
 
 /* Netflix Hover Expanded Preview Card */
@@ -2474,23 +2499,23 @@ ol {
 /* Responsive sizing for looping challenges cards (gap & padding-right stay identical for seamless -50% loop!) */
 @media (max-width: 1180px) {
   .nf-item {
-    flex: 0 0 232px;
+    flex: 0 0 256px;
   }
 
   .nf-top-row {
-    gap: 1.15rem;
-    padding-right: 1.15rem;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
   }
 }
 
 @media (max-width: 640px) {
   .nf-item {
-    flex: 0 0 198px;
+    flex: 0 0 218px;
   }
 
   .nf-top-row {
-    gap: 0.95rem;
-    padding-right: 0.95rem;
+    gap: 1.15rem;
+    padding-right: 1.15rem;
   }
 
   .nf-challenges-track {
