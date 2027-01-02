@@ -124,20 +124,67 @@ export function Footer({ onOpenContact, onNavigateHome, onNavigateLegal }: Foote
           <p>© {year} {BRAND_CONFIG.name}. All rights reserved.</p>
 
           <ul className="footer-social" aria-label="Social links">
-            {BRAND_CONFIG.social.map((network) => (
-              <li key={network.name}>
-                <a
-                  href={network.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onOpenContact(`Connect on ${network.name}`);
-                  }}
-                >
-                  <span>{network.name}</span>
-                  <ArrowUpRight size={13} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
+            {BRAND_CONFIG.social.map((network) => {
+              const isExternal = /^https?:\/\//i.test(network.href);
+              return (
+                <li key={network.name}>
+                  {isExternal ? (
+                    <a
+                      href={network.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`DigitalZenX on ${network.name} (opens in a new tab)`}
+                    >
+                      {network.name === 'Instagram' && (
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                          <circle cx="12" cy="12" r="4" />
+                          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                        </svg>
+                      )}
+                      {network.name === 'Facebook' && (
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                        </svg>
+                      )}
+                      <span>{network.name}</span>
+                      <ArrowUpRight size={13} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <a
+                      href={network.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onOpenContact(`Connect on ${network.name}`);
+                      }}
+                    >
+                      <span>{network.name}</span>
+                      <ArrowUpRight size={13} aria-hidden="true" />
+                    </a>
+                  )}
+                </li>
+              );
+            })}
           </ul>
 
           <ul className="footer-legal" aria-label="Legal links">

@@ -47,8 +47,8 @@ export const BRAND_CONFIG = {
   },
   social: [
     { name: 'LinkedIn', href: '#contact' },
-    { name: 'Instagram', href: '#contact' },
-    { name: 'Facebook', href: '#contact' },
+    { name: 'Instagram', href: 'https://www.instagram.com/digital_zenx/' },
+    { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61598014622230' },
     { name: 'YouTube', href: '#contact' },
   ],
 };

@@ -28,6 +28,8 @@ Yelender Jalthari founded DigitalZenX to help businesses build a powerful digita
 - **General Inquiries:** info@digitalzenx.com
 - **Projects & Proposals:** projects@digitalzenx.com
 - **Client Support:** support@digitalzenx.com
+- **Instagram:** https://www.instagram.com/digital_zenx/
+- **Facebook:** https://www.facebook.com/profile.php?id=61598014622230
 - **Privacy / DPDP Act 2023:** https://digitalzenx.com/privacy-policy
 - **Terms & Conditions:** https://digitalzenx.com/terms
 - **Cookie Policy:** https://digitalzenx.com/cookie-policy
