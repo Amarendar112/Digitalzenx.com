@@ -15,6 +15,7 @@ import {
 } from './growth-engine/pipeline';
 import { validateAndNormalizeHomepageUrl } from './growth-engine/security-utils';
 import type { D1DatabaseLike, GrowthEnv } from './growth-engine/types';
+import { handleCrmRoute, syncWebsiteInquiryToCrm, type CrmEnv } from './crm/crm-handler';
 
 interface KVNamespaceLike {
   get(key: string): Promise<string | null>;
@@ -25,7 +26,7 @@ interface ExecutionContextLike {
   waitUntil(promise: Promise<unknown>): void;
 }
 
-interface WorkerEnv extends GrowthEnv {
+interface WorkerEnv extends GrowthEnv, CrmEnv {
   GROWTH_DB?: D1DatabaseLike;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
@@ -459,8 +460,8 @@ function getAllowedOrigins(env: WorkerEnv): Set<string> {
 
 function buildCorsHeaders(origin: string | null, allowed: Set<string>): HeadersInit {
   const headers: Record<string, string> = {
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-CRM-Webhook-Key',
     'Access-Control-Max-Age': '86400',
     Vary: 'Origin',
   };
@@ -1187,6 +1188,15 @@ async function handleContactInquiry(
         .bind(inquiryId, name, email, company || null, service, topic || null, message, recipient)
         .run();
       savedToDb = true;
+      await syncWebsiteInquiryToCrm(env.GROWTH_DB, {
+        id: inquiryId,
+        name,
+        email,
+        company,
+        service,
+        topic,
+        message,
+      });
     } catch {
       console.log(JSON.stringify({ event: 'contact_db_save_failed', inquiryId }));
     }
@@ -1451,6 +1461,13 @@ export default {
 
     if (origin && !allowedOrigins.has(origin)) {
       return jsonResponse({ error: 'Origin not allowed' }, 403, corsHeaders);
+    }
+
+    // ------------------------------------------------------------------
+    // DigitalZenX Private CRM & Ad Lead Webhooks (/api/crm/*)
+    // ------------------------------------------------------------------
+    if (pathname.startsWith('/api/crm/')) {
+      return handleCrmRoute(request, env, pathname, corsHeaders, jsonResponse, ctx);
     }
 
     // ------------------------------------------------------------------

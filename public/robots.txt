@@ -1,6 +1,7 @@
 # DigitalZenX — robots.txt (https://digitalzenx.com/robots.txt)
 User-agent: *
 Allow: /
+Disallow: /crm
 
 # Major AI & Search Crawlers (explicitly welcomed for public pages & /ai/ knowledge base)
 User-agent: Googlebot

@@ -8,6 +8,7 @@ import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { ChallengesSection } from './components/ChallengesSection';
 import { ChatWidget } from './components/ChatWidget';
 import { ContactDialog } from './components/ContactDialog';
+import { CrmPage } from './components/CrmPage';
 import { CtaSection } from './components/CtaSection';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
@@ -24,10 +25,11 @@ import {
   scrollToCapabilityCard,
 } from './utils/serviceNavigation';
 
-type AppRoute = 'home' | 'ai-search' | LegalDocType;
+type AppRoute = 'home' | 'ai-search' | 'crm' | LegalDocType;
 
 function getRouteFromLocation(): AppRoute {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/crm') return 'crm';
   if (path === '/ai-search') return 'ai-search';
   if (path === '/privacy-policy') return 'privacy-policy';
   if (path === '/terms' || path === '/terms-and-conditions') return 'terms';
@@ -128,6 +130,10 @@ export function App() {
       });
     });
   };
+
+  if (route === 'crm') {
+    return <CrmPage onBackHome={() => navigateHome('#home')} />;
+  }
 
   return (
     <>

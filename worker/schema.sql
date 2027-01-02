@@ -157,3 +157,85 @@ CREATE TABLE IF NOT EXISTS contact_inquiries (
 );
 
 CREATE INDEX IF NOT EXISTS idx_inquiries_created ON contact_inquiries(created_at DESC);
+
+-- DigitalZenX Private CRM Tables
+
+CREATE TABLE IF NOT EXISTS crm_users (
+  id TEXT PRIMARY KEY,
+  username TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  password_hash TEXT NOT NULL,
+  display_name TEXT NOT NULL,
+  role TEXT NOT NULL DEFAULT 'admin' CHECK (role IN ('admin', 'member')),
+  is_active INTEGER NOT NULL DEFAULT 1,
+  last_login_at TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS crm_sessions (
+  token_hash TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES crm_users(id) ON DELETE CASCADE,
+  user_agent TEXT,
+  expires_at TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_crm_sessions_user ON crm_sessions(user_id);
+CREATE INDEX IF NOT EXISTS idx_crm_sessions_expires ON crm_sessions(expires_at);
+
+CREATE TABLE IF NOT EXISTS crm_login_attempts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  key_hash TEXT NOT NULL,
+  attempted_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_crm_attempts_key ON crm_login_attempts(key_hash, attempted_at DESC);
+
+CREATE TABLE IF NOT EXISTS crm_leads (
+  id TEXT PRIMARY KEY,
+  external_id TEXT UNIQUE,
+  name TEXT NOT NULL,
+  email TEXT,
+  phone TEXT,
+  company TEXT,
+  service TEXT,
+  source TEXT NOT NULL DEFAULT 'manual',
+  campaign TEXT,
+  adset TEXT,
+  ad_name TEXT,
+  form_name TEXT,
+  status TEXT NOT NULL DEFAULT 'New' CHECK (status IN ('New', 'Contacted', 'Qualified', 'Proposal Sent', 'Won', 'Lost')),
+  priority TEXT NOT NULL DEFAULT 'Medium' CHECK (priority IN ('Low', 'Medium', 'High')),
+  deal_value REAL NOT NULL DEFAULT 0,
+  assigned_to TEXT,
+  follow_up_date TEXT,
+  message TEXT,
+  raw_payload_json TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_crm_leads_status ON crm_leads(status);
+CREATE INDEX IF NOT EXISTS idx_crm_leads_source ON crm_leads(source);
+CREATE INDEX IF NOT EXISTS idx_crm_leads_created ON crm_leads(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_crm_leads_email ON crm_leads(email);
+
+CREATE TABLE IF NOT EXISTS crm_activities (
+  id TEXT PRIMARY KEY,
+  lead_id TEXT NOT NULL REFERENCES crm_leads(id) ON DELETE CASCADE,
+  actor TEXT NOT NULL,
+  activity_type TEXT NOT NULL DEFAULT 'note' CHECK (activity_type IN ('note', 'call', 'email', 'whatsapp', 'status', 'system')),
+  body TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_crm_activities_lead ON crm_activities(lead_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS crm_webhook_logs (
+  id TEXT PRIMARY KEY,
+  source TEXT NOT NULL,
+  status TEXT NOT NULL,
+  summary TEXT NOT NULL,
+  received_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_crm_webhooks_received ON crm_webhook_logs(received_at DESC);
