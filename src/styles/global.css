@@ -4859,7 +4859,8 @@ ol {
   }
 }
 
-/* Unified AI Search Engine — Homepage Clean Matte Dark (No Lines, No Glow) & /ai-search Page */
+/* Unified AI Search Engine — Homepage Section & Dedicated /ai-search Page */
+.ais-section,
 .ais-page {
   position: relative;
   overflow: hidden;
@@ -4870,18 +4871,8 @@ ol {
 }
 
 .ais-section {
-  position: relative;
-  overflow: hidden;
-  background:
-    linear-gradient(180deg, rgba(10, 12, 16, 0.36) 0%, rgba(10, 12, 16, 0.24) 50%, rgba(10, 12, 16, 0.4) 100%),
-    url('/images/ai-search-charcoal-bg.jpg') center / cover no-repeat,
-    #14171c;
-  color: #fafafa;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   scroll-margin-top: var(--header-height-scrolled);
-  padding-block: clamp(4.25rem, 6.8vw, 5.75rem);
+  padding-block: clamp(4.75rem, 7.5vw, 6.5rem);
 }
 
 .ais-page {
@@ -4891,7 +4882,13 @@ ol {
 }
 
 .ais-section-ambient {
-  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 42% at 18% 12%, rgba(37, 99, 235, 0.14) 0%, transparent 66%),
+    radial-gradient(ellipse 46% 36% at 86% 24%, rgba(229, 9, 32, 0.08) 0%, transparent 64%);
+  z-index: 0;
 }
 
 .ais-section-inner {
@@ -4900,59 +4897,47 @@ ol {
 }
 
 .ais-section-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem 2.5rem;
-  margin-bottom: 1.85rem;
-}
-
-.ais-header-right {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 1rem 1.35rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: end;
+  margin-bottom: 2.15rem;
 }
 
 .ais-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  gap: 0.65rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #a1a1aa;
-  margin-bottom: 0.65rem;
+  color: #f8fafc;
+  margin-bottom: 0.85rem;
 }
 
 .ais-eyebrow-line {
   width: 3px;
-  height: 13px;
+  height: 14px;
   background: #e50920;
   border-radius: 2px;
 }
 
 .ais-heading {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: clamp(2rem, 3.3vw, 2.85rem);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.15rem);
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.032em;
-  color: #fafafa;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  max-width: 19ch;
 }
 
 .ais-lead {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 0.9rem;
-  line-height: 1.52;
-  color: #a1a1aa;
-  max-width: 32ch;
-  text-align: right;
-  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  max-width: 50ch;
 }
 
 .ais-back-link {
@@ -5021,22 +5006,29 @@ ol {
 .ais-search-form {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.45rem 0.5rem 0.45rem 1.15rem;
-  border-radius: 12px;
-  border: 1px solid #262626;
-  background: #141414;
-  transition: background-color 180ms, border-color 180ms, box-shadow 180ms;
+  gap: 0.65rem;
+  padding: 0.5rem 0.55rem 0.5rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(10, 18, 36, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 44px -26px rgba(0, 0, 0, 0.85);
+  transition: border-color 180ms, box-shadow 180ms;
 }
 
 .ais-search-form:focus-within {
-  background: #161616;
-  border-color: #52525b;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+  border-color: rgba(96, 165, 250, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 3px rgba(59, 130, 246, 0.18),
+    0 24px 50px -24px rgba(0, 0, 0, 0.9);
 }
 
 .ais-search-icon {
-  color: #71717a;
+  color: #7eb0ff;
   display: inline-flex;
   flex-shrink: 0;
 }
@@ -5046,40 +5038,40 @@ ol {
   min-width: 0;
   border: 0;
   background: transparent;
-  color: #fafafa;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 0.95rem;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
   padding: 0.62rem 0.25rem;
   outline: none;
 }
 
 .ais-search-input::placeholder {
-  color: #71717a;
+  color: #7d92b0;
 }
 
 .ais-mic-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 9px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: #a1a1aa;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  color: #d6e1f2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   cursor: pointer;
-  transition: background-color 160ms, border-color 160ms, color 160ms;
+  transition: background-color 180ms, border-color 180ms, color 180ms, box-shadow 180ms;
 }
 
 .ais-mic-btn:hover:not(:disabled) {
-  color: #fafafa;
-  border-color: #2e2e32;
-  background: #1f1f22;
+  color: #ffffff;
+  border-color: rgba(126, 176, 255, 0.65);
+  background: rgba(30, 58, 138, 0.38);
 }
 
 .ais-mic-btn.is-recording {
-  border-color: #e50920;
+  border-color: #ff2e43;
   background: #e50920;
   color: #ffffff;
   animation: zenxMicPulse 1.3s ease-in-out infinite;
@@ -5096,15 +5088,15 @@ ol {
   gap: 0.55rem;
   padding: 0.5rem 0.95rem;
   border-radius: 10px;
-  border: 1px solid #262626;
-  background: #141414;
-  color: #e4e4e7;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(10, 18, 36, 0.72);
+  color: #cbd5e1;
   font-size: 0.8rem;
   font-weight: 500;
 }
 
 .ais-voice-bar.is-listening {
-  border-color: rgba(229, 9, 32, 0.52);
+  border-color: rgba(255, 46, 67, 0.48);
   background: rgba(229, 9, 32, 0.14);
   color: #fecaca;
 }
@@ -5113,52 +5105,52 @@ ol {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 1.25rem;
-  border-radius: 9px;
-  border: 1px solid #ffffff;
-  background: #ffffff;
-  color: #0a0a0a;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 0.86rem;
+  border-radius: 10px;
+  border: 1px solid #ff2e43;
+  background: #e50920;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 160ms, border-color 160ms, color 160ms, opacity 160ms;
+  box-shadow: 0 0 18px rgba(229, 9, 32, 0.35);
+  transition: filter 180ms, transform 180ms, opacity 180ms;
 }
 
 .ais-search-submit:hover:not(:disabled) {
-  background: #e50920;
-  border-color: #e50920;
-  color: #ffffff;
+  filter: brightness(1.08);
+  transform: translateY(-1px);
 }
 
 .ais-search-submit:disabled {
-  opacity: 0.5;
+  opacity: 0.48;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 .ais-meta-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-start;
-  gap: 0.55rem;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .ais-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .ais-chip {
-  padding: 0.4rem 0.88rem;
+  padding: 0.38rem 0.78rem;
   border-radius: 999px;
-  border: 1px solid #262626;
-  background: #141414;
-  color: #d4d4d8;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.65);
+  color: #cbd5e1;
   font-size: 0.78rem;
   font-weight: 500;
   cursor: pointer;
@@ -5166,22 +5158,21 @@ ol {
 }
 
 .ais-chip:hover:not(:disabled) {
-  border-color: #e50920;
-  background: #1b1214;
+  border-color: rgba(96, 165, 250, 0.58);
+  background: rgba(30, 58, 138, 0.35);
   color: #ffffff;
 }
 
 .ais-fullpage-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
-  padding: 0.48rem 0.98rem;
+  gap: 0.35rem;
+  padding: 0.4rem 0.85rem;
   border-radius: 999px;
-  border: 1px solid #262626;
-  background: #141414;
-  color: #fafafa;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 0.8rem;
+  border: 1px solid rgba(126, 176, 255, 0.38);
+  background: rgba(37, 99, 235, 0.14);
+  color: #bfdbfe;
+  font-size: 0.78rem;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -5190,18 +5181,8 @@ ol {
 
 .ais-fullpage-btn:hover {
   background: #e50920;
-  border-color: #e50920;
+  border-color: #ff2e43;
   color: #ffffff;
-}
-
-@media (max-width: 768px) {
-  .ais-header-right {
-    justify-content: flex-start;
-  }
-
-  .ais-lead {
-    text-align: left;
-  }
 }
 
 .ais-usage-bar {

@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import { MotionReveal } from './MotionReveal';
 import { UnifiedAiSearch } from './UnifiedAiSearch';
 
@@ -23,24 +22,15 @@ export function AiSearchSection({ onOpenFullPage, onOpenContact }: AiSearchSecti
                 DigitalZenX AI <span className="title-accent">Search</span>
               </h2>
             </div>
-            <div className="ais-header-right">
-              <p className="ais-lead">
-                Powerful search for digital marketing, software and AI automations.
-              </p>
-              <button
-                type="button"
-                className="ais-fullpage-btn"
-                onClick={() => onOpenFullPage('')}
-              >
-                <span>Open Full Page</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </button>
-            </div>
+            <p className="ais-lead">
+              Powerful search for digital marketing, software and AI automations.
+            </p>
           </div>
         </MotionReveal>
 
         <UnifiedAiSearch
           variant="section"
+          onOpenFullPage={onOpenFullPage}
           onOpenContact={onOpenContact}
         />
       </div>
