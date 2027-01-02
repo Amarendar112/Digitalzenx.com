@@ -8,8 +8,8 @@ export function BrandLogo({ showSubline = false }: BrandLogoProps) {
       <img
         src="/images/digitalzenx-logo.png"
         alt="DigitalZenX"
-        width={720}
-        height={165}
+        width={960}
+        height={135}
         className="brand-logo-img"
         decoding="async"
         draggable={false}
