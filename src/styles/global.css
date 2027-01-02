@@ -1901,13 +1901,14 @@ ol {
   box-shadow: 0 0 0 4px rgba(229, 9, 32, 0.35);
 }
 
-/* Business Challenges Section — Clean Netflix Top-10 Style */
+/* Business Challenges Section — Clean Light Theme + Infinite Loop */
 .nf-challenges-section {
   position: relative;
-  background-color: #141414;
-  color: #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  color: #0b1220;
   padding-block: clamp(3.5rem, 6vw, 5.25rem);
-  overflow: visible;
+  border-block: 1px solid rgba(15, 23, 42, 0.08);
+  overflow: hidden;
   z-index: 2;
 }
 
@@ -1919,7 +1920,12 @@ ol {
 }
 
 .nf-challenges-header {
-  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.5rem, 2.8vw, 2.25rem);
 }
 
 .nf-challenges-eyebrow {
@@ -1931,7 +1937,7 @@ ol {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.9);
+  color: #0b1220;
   margin-bottom: 0.65rem;
 }
 
@@ -1950,36 +1956,89 @@ ol {
   font-weight: 800;
   letter-spacing: -0.028em;
   line-height: 1.1;
-  color: #ffffff;
+  color: #0b1220;
 }
 
 .nf-challenges-accent {
   color: #e50914;
 }
 
+.nf-challenges-pause-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 36px;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.16);
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.nf-challenges-pause-btn:hover {
+  background: #e50914;
+  border-color: #e50914;
+  color: #ffffff;
+}
+
+.nf-challenges-pause-btn:focus-visible {
+  outline: 2px solid #e50914;
+  outline-offset: 2px;
+}
+
 .nf-row-scroller {
   position: relative;
-  overflow: visible;
+  width: 100%;
+  overflow: hidden;
+  padding-block: 1.25rem;
+  mask-image: linear-gradient(to right, transparent 0%, #000000 4%, #000000 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 4%, #000000 96%, transparent 100%);
+}
+
+.nf-challenges-track {
+  display: flex;
+  width: max-content;
+  animation: nfChallengeLoop 28s linear infinite;
+  will-change: transform;
+}
+
+.nf-challenges-track.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes nfChallengeLoop {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .nf-top-row {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(0.65rem, 1.15vw, 1.1rem);
+  display: flex;
   align-items: stretch;
+  gap: 1.45rem;
+  padding-right: 1.45rem;
   margin: 0;
-  padding: 0;
   list-style: none;
 }
 
 .nf-item {
   position: relative;
+  flex: 0 0 258px;
   min-width: 0;
   z-index: 1;
 }
 
-.nf-item.is-hovered {
-  z-index: 30;
+.nf-item:hover {
+  z-index: 5;
 }
 
 .nf-rank-wrap {
@@ -1999,14 +2058,15 @@ ol {
   z-index: 0;
   pointer-events: none;
   overflow: visible;
+  filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.08));
 }
 
 .nf-rank-text {
   font-family: 'Bebas Neue', 'Impact', var(--font-display), sans-serif;
   font-size: 215px;
   font-weight: 400;
-  fill: #0b0b0d;
-  stroke: #5c5c5c;
+  fill: #ffffff;
+  stroke: #1e293b;
   stroke-width: 4.5px;
   paint-order: stroke fill;
   stroke-linejoin: round;
@@ -2019,18 +2079,21 @@ ol {
   width: 68%;
   aspect-ratio: 2 / 3;
   padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 6px;
-  background: #181818;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-radius: 8px;
+  background: #111827;
+  box-shadow: 0 18px 34px -18px rgba(15, 23, 42, 0.45);
   overflow: hidden;
   cursor: pointer;
   display: block;
   text-align: left;
-  transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+  transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
 }
 
 .nf-poster-card:hover {
-  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-6px) scale(1.03);
+  border-color: #e50914;
+  box-shadow: 0 24px 44px -16px rgba(15, 23, 42, 0.55);
 }
 
 .nf-poster-card:focus-visible {
@@ -2408,41 +2471,46 @@ ol {
   border-color: #e50914;
 }
 
-/* Responsive Netflix horizontal scrolling on tablet/mobile (preserves exact poster proportions!) */
+/* Responsive sizing for looping challenges cards (gap & padding-right stay identical for seamless -50% loop!) */
 @media (max-width: 1180px) {
-  .nf-row-scroller {
-    overflow-x: auto;
-    overflow-y: visible;
-    padding: 0.5rem 0 1.25rem;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-
-  .nf-row-scroller::-webkit-scrollbar {
-    display: none;
+  .nf-item {
+    flex: 0 0 232px;
   }
 
   .nf-top-row {
-    display: flex;
-    gap: 1rem;
-    width: max-content;
-    padding-right: 1.5rem;
-  }
-
-  .nf-item {
-    flex: 0 0 230px;
-    scroll-snap-align: start;
-  }
-
-  /* On touch/narrow screens, clicking opens the sleek centered modal preview instead */
-  .nf-preview-card {
-    display: none;
+    gap: 1.15rem;
+    padding-right: 1.15rem;
   }
 }
 
 @media (max-width: 640px) {
   .nf-item {
-    flex: 0 0 195px;
+    flex: 0 0 198px;
+  }
+
+  .nf-top-row {
+    gap: 0.95rem;
+    padding-right: 0.95rem;
+  }
+
+  .nf-challenges-track {
+    animation-duration: 24s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-row-scroller {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .nf-challenges-track {
+    animation: none;
+  }
+
+  .nf-top-row.is-duplicate {
+    display: none;
   }
 }
 

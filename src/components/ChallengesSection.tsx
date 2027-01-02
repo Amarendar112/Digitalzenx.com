@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
-  ChevronDown,
+  Pause,
   Play,
   Plus,
   ThumbsUp,
@@ -74,12 +74,14 @@ function NetflixRankNumber({ rank }: { rank: number }) {
 }
 
 export function ChallengesSection({ onOpenContact }: ChallengesSectionProps) {
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [userPaused, setUserPaused] = useState(false);
+  const [isHovering, setIsHovering] = useState(false);
   const [selectedItem, setSelectedItem] = useState<ChallengeItem | null>(null);
   const [savedIds, setSavedIds] = useState<Record<string, boolean>>({});
   const [likedIds, setLikedIds] = useState<Record<string, boolean>>({});
-  const hoverTimerRef = useRef<number | null>(null);
   const modalRef = useRef<HTMLDialogElement>(null);
+
+  const isPaused = userPaused || isHovering || Boolean(selectedItem);
 
   useEffect(() => {
     const dialog = modalRef.current;
@@ -91,28 +93,6 @@ export function ChallengesSection({ onOpenContact }: ChallengesSectionProps) {
     }
   }, [selectedItem]);
 
-  useEffect(() => {
-    return () => {
-      if (hoverTimerRef.current !== null) window.clearTimeout(hoverTimerRef.current);
-    };
-  }, []);
-
-  const handleCardEnter = (id: string) => {
-    if (!window.matchMedia('(hover: hover)').matches) return;
-    if (hoverTimerRef.current !== null) window.clearTimeout(hoverTimerRef.current);
-    hoverTimerRef.current = window.setTimeout(() => {
-      setHoveredId(id);
-    }, 120);
-  };
-
-  const handleCardLeave = () => {
-    if (hoverTimerRef.current !== null) {
-      window.clearTimeout(hoverTimerRef.current);
-      hoverTimerRef.current = null;
-    }
-    setHoveredId(null);
-  };
-
   const toggleSaved = (id: string) => {
     setSavedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
@@ -122,7 +102,6 @@ export function ChallengesSection({ onOpenContact }: ChallengesSectionProps) {
   };
 
   const navigateToSolution = (item: ChallengeItem) => {
-    setHoveredId(null);
     setSelectedItem(null);
     const targetId = item.targetHref.replace('#', '');
     const target = document.getElementById(targetId);
@@ -143,151 +122,80 @@ export function ChallengesSection({ onOpenContact }: ChallengesSectionProps) {
     >
       <div className="nf-challenges-container">
         <div className="nf-challenges-header">
-          <p className="nf-challenges-eyebrow">Business Challenges</p>
-          <h2 id="challenges-heading" className="nf-challenges-title">
-            What&apos;s Holding Your{' '}
-            <span className="nf-challenges-accent">Business Back?</span>
-          </h2>
+          <div>
+            <p className="nf-challenges-eyebrow">Business Challenges</p>
+            <h2 id="challenges-heading" className="nf-challenges-title">
+              What&apos;s Holding Your{' '}
+              <span className="nf-challenges-accent">Business Back?</span>
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            className="nf-challenges-pause-btn"
+            aria-label={userPaused ? 'Resume challenges scroll' : 'Pause challenges scroll'}
+            onClick={() => setUserPaused((prev) => !prev)}
+          >
+            {userPaused ? (
+              <Play size={13} fill="currentColor" aria-hidden="true" />
+            ) : (
+              <Pause size={13} aria-hidden="true" />
+            )}
+            <span>{userPaused ? 'Play' : 'Pause'}</span>
+          </button>
         </div>
 
-        <div className="nf-row-scroller" role="region" aria-label="Top business challenges">
-          <ol className="nf-top-row">
-            {BUSINESS_CHALLENGES.map((item, idx) => {
-              const rank = idx + 1;
-              const meta = CHALLENGE_MEDIA[item.id];
-              const isHovered = hoveredId === item.id;
-              const isSaved = Boolean(savedIds[item.id]);
-              const isLiked = Boolean(likedIds[item.id]);
-              const alignClass =
-                idx === 0
-                  ? 'nf-preview--start'
-                  : idx === BUSINESS_CHALLENGES.length - 1
-                    ? 'nf-preview--end'
-                    : 'nf-preview--center';
+        <div
+          className="nf-row-scroller"
+          role="region"
+          aria-label="Top business challenges"
+          onMouseEnter={() => setIsHovering(true)}
+          onMouseLeave={() => setIsHovering(false)}
+        >
+          <div className={`nf-challenges-track ${isPaused ? 'is-paused' : ''}`}>
+            {[0, 1].map((dupIndex) => (
+              <ol
+                key={dupIndex}
+                className={`nf-top-row${dupIndex === 1 ? ' is-duplicate' : ''}`}
+                aria-hidden={dupIndex === 1}
+              >
+                {BUSINESS_CHALLENGES.map((item, idx) => {
+                  const rank = idx + 1;
+                  const meta = CHALLENGE_MEDIA[item.id];
 
-              return (
-                <li
-                  key={item.id}
-                  className={`nf-item ${isHovered ? 'is-hovered' : ''}`}
-                  onMouseEnter={() => handleCardEnter(item.id)}
-                  onMouseLeave={handleCardLeave}
-                >
-                  <div className="nf-rank-wrap">
-                    <NetflixRankNumber rank={rank} />
-
-                    <button
-                      type="button"
-                      className="nf-poster-card"
-                      aria-label={`${rank}. ${item.title} — View preview and solution details`}
-                      onClick={() => setSelectedItem(item)}
-                    >
-                      <img
-                        src={meta.image}
-                        alt={item.title}
-                        className="nf-poster-img"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span className="nf-poster-scrim" aria-hidden="true" />
-                      <span className="nf-poster-content">
-                        <span className="nf-poster-title">{item.title}</span>
-                        <span className="nf-poster-badge">Solution Available</span>
-                      </span>
-                    </button>
-                  </div>
-
-                  {/* Netflix-style floating hover preview card (desktop pointer) */}
-                  <div
-                    className={`nf-preview-card ${alignClass}`}
-                    aria-hidden={!isHovered}
-                  >
-                    <div className="nf-preview-media">
-                      <img src={meta.image} alt="" loading="lazy" />
-                      <div className="nf-preview-media-scrim" aria-hidden="true" />
-                      <p className="nf-preview-media-title">{item.title}</p>
-                      <span className="nf-preview-bar" aria-hidden="true" />
-                    </div>
-
-                    <div className="nf-preview-body">
-                      <div className="nf-preview-actions">
-                        <div className="nf-preview-actions-left">
-                          <button
-                            type="button"
-                            className="nf-action-btn nf-action-btn--play"
-                            tabIndex={isHovered ? 0 : -1}
-                            aria-label={`Explore ${item.solutionCategory}`}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              navigateToSolution(item);
-                            }}
-                          >
-                            <Play size={15} fill="currentColor" aria-hidden="true" />
-                          </button>
-
-                          <button
-                            type="button"
-                            className={`nf-action-btn ${isSaved ? 'is-active' : ''}`}
-                            tabIndex={isHovered ? 0 : -1}
-                            aria-label={isSaved ? 'Remove from saved list' : 'Save challenge'}
-                            aria-pressed={isSaved}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              toggleSaved(item.id);
-                            }}
-                          >
-                            {isSaved ? (
-                              <Check size={16} aria-hidden="true" />
-                            ) : (
-                              <Plus size={16} aria-hidden="true" />
-                            )}
-                          </button>
-
-                          <button
-                            type="button"
-                            className={`nf-action-btn ${isLiked ? 'is-active' : ''}`}
-                            tabIndex={isHovered ? 0 : -1}
-                            aria-label={isLiked ? 'Remove priority mark' : 'Mark as relevant'}
-                            aria-pressed={isLiked}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              toggleLiked(item.id);
-                            }}
-                          >
-                            <ThumbsUp size={15} aria-hidden="true" />
-                          </button>
-                        </div>
+                  return (
+                    <li key={`${dupIndex}-${item.id}`} className="nf-item">
+                      <div className="nf-rank-wrap">
+                        <NetflixRankNumber rank={rank} />
 
                         <button
                           type="button"
-                          className="nf-action-btn"
-                          tabIndex={isHovered ? 0 : -1}
-                          aria-label={`More info about ${item.title}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setHoveredId(null);
-                            setSelectedItem(item);
-                          }}
+                          className="nf-poster-card"
+                          tabIndex={dupIndex === 1 ? -1 : 0}
+                          aria-label={`${rank}. ${item.title} — View preview and solution details`}
+                          onClick={() => setSelectedItem(item)}
                         >
-                          <ChevronDown size={17} aria-hidden="true" />
+                          <img
+                            src={meta.image}
+                            alt={dupIndex === 1 ? '' : item.title}
+                            className="nf-poster-img"
+                            loading="lazy"
+                            decoding="async"
+                            draggable={false}
+                          />
+                          <span className="nf-poster-scrim" aria-hidden="true" />
+                          <span className="nf-poster-content">
+                            <span className="nf-poster-title">{item.title}</span>
+                            <span className="nf-poster-badge">Solution Available</span>
+                          </span>
                         </button>
                       </div>
-
-                      <div className="nf-preview-tags">
-                        {meta.tags.map((tag, tagIdx) => (
-                          <span key={tag} className="nf-preview-tag">
-                            {tagIdx > 0 && <span className="nf-preview-dot" aria-hidden="true">•</span>}
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-
-                      <p className="nf-preview-desc">{item.description}</p>
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+                    </li>
+                  );
+                })}
+              </ol>
+            ))}
+          </div>
         </div>
       </div>
 
