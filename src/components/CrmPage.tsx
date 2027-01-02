@@ -441,7 +441,9 @@ export function CrmPage({ onBackHome }: CrmPageProps) {
     return (
       <div className="crm-auth-shell">
         <div className="crm-boot-card">
-          <BrandLogo />
+          <span className="crm-logo-chip">
+            <BrandLogo />
+          </span>
           <p>Loading private CRM…</p>
         </div>
       </div>
@@ -453,7 +455,9 @@ export function CrmPage({ onBackHome }: CrmPageProps) {
       <div className="crm-auth-shell">
         <div className="crm-auth-card">
           <div className="crm-auth-brand">
-            <BrandLogo />
+            <span className="crm-logo-chip">
+              <BrandLogo />
+            </span>
             <span className="crm-private-badge">
               <Lock size={12} aria-hidden="true" />
               Private CRM
@@ -535,10 +539,12 @@ export function CrmPage({ onBackHome }: CrmPageProps) {
       {/* Sidebar */}
       <aside className="crm-sidebar">
         <div className="crm-sidebar-top">
-          <BrandLogo />
+          <span className="crm-logo-chip">
+            <BrandLogo />
+          </span>
           <span className="crm-private-badge">
             <ShieldCheck size={12} aria-hidden="true" />
-            Private CRM
+            Private Workspace
           </span>
         </div>
 
