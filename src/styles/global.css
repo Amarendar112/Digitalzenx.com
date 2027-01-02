@@ -1901,18 +1901,15 @@ ol {
   box-shadow: 0 0 0 4px rgba(229, 9, 32, 0.35);
 }
 
-/* Business Challenges Section — Warm Editorial Stone Theme + Full-Bleed Infinite Loop */
+/* Business Challenges Section — Classic Netflix Dark (#141414) + Front Preview Spotlight */
 .nf-challenges-section {
   position: relative;
-  background:
-    linear-gradient(180deg, rgba(245, 244, 240, 0.22) 0%, rgba(245, 244, 240, 0.16) 50%, rgba(238, 236, 229, 0.28) 100%),
-    url('/images/challenges-editorial-bg.jpg') center / cover no-repeat,
-    #f5f4f0;
-  color: #141413;
-  padding-block: clamp(3.75rem, 6.5vw, 5.5rem);
-  border-block: 1px solid rgba(28, 25, 23, 0.09);
-  overflow: hidden;
-  z-index: 2;
+  background-color: #141414;
+  color: #ffffff;
+  padding-block: clamp(3.5rem, 6vw, 5.25rem);
+  border: 0;
+  overflow: visible;
+  z-index: 3;
 }
 
 .nf-challenges-container {
@@ -1928,7 +1925,7 @@ ol {
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: clamp(1.5rem, 2.8vw, 2.25rem);
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .nf-challenges-eyebrow {
@@ -1940,7 +1937,7 @@ ol {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #292524;
+  color: rgba(255, 255, 255, 0.9);
   margin-bottom: 0.65rem;
 }
 
@@ -1949,7 +1946,7 @@ ol {
   display: inline-block;
   width: 3px;
   height: 14px;
-  background: #e50920;
+  background: #e50914;
   border-radius: 2px;
 }
 
@@ -1959,11 +1956,11 @@ ol {
   font-weight: 800;
   letter-spacing: -0.028em;
   line-height: 1.1;
-  color: #141413;
+  color: #ffffff;
 }
 
 .nf-challenges-accent {
-  color: #e50920;
+  color: #e50914;
 }
 
 .nf-challenges-pause-btn {
@@ -1973,26 +1970,24 @@ ol {
   min-height: 32px;
   padding: 0.32rem 0.85rem;
   border-radius: 999px;
-  border: 1px solid #d6d3c9;
-  background: rgba(255, 255, 255, 0.78);
-  color: #1c1917;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f4f5;
   font-family: var(--font-body);
   font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 2px 8px -4px rgba(28, 25, 23, 0.16);
   transition: background-color 0.18s, border-color 0.18s, color 0.18s;
 }
 
 .nf-challenges-pause-btn:hover {
-  background: #e50920;
-  border-color: #e50920;
+  background: #e50914;
+  border-color: #e50914;
   color: #ffffff;
 }
 
 .nf-challenges-pause-btn:focus-visible {
-  outline: 2px solid #e50920;
+  outline: 2px solid #e50914;
   outline-offset: 2px;
 }
 
@@ -2006,34 +2001,34 @@ ol {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 1px solid #d6d3c9;
-  background: rgba(255, 255, 255, 0.85);
-  color: #1c1917;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.16s, border-color 0.16s, color 0.16s;
+  transition: background-color 0.16s, border-color 0.16s;
 }
 
 .nf-nav-circle:hover {
-  background: #141413;
-  border-color: #141413;
-  color: #ffffff;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #141414;
 }
 
 .nf-spotlight-viewport {
   position: relative;
   width: 100%;
-  overflow: hidden;
-  padding-top: 1.5rem;
-  padding-bottom: 1.25rem;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-block: 1.5rem 0.75rem;
 }
 
 .nf-spotlight-stage {
   position: relative;
   width: 100%;
-  height: clamp(390px, 34vw, 450px);
+  height: clamp(320px, 28vw, 380px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2043,18 +2038,15 @@ ol {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 320px;
-  --step-x: 292px;
-  transform: translate(
-      calc(-50% + var(--offset) * var(--step-x)),
-      calc(-50% + min(var(--abs-offset), 2) * 10px)
-    )
-    scale(calc(1 - min(var(--abs-offset), 3) * 0.11));
-  opacity: calc(1 - min(var(--abs-offset), 3) * 0.2);
-  z-index: calc(20 - var(--abs-offset));
+  width: clamp(235px, 20vw, 288px);
+  --step-x: clamp(255px, 22vw, 326px);
+  transform: translate(calc(-50% + var(--offset) * var(--step-x)), -50%);
+  opacity: 1;
+  z-index: calc(10 - var(--abs-offset));
   transition:
-    transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 450ms ease,
+    filter 420ms ease;
   will-change: transform, opacity;
 }
 
@@ -2063,10 +2055,28 @@ ol {
   pointer-events: none;
 }
 
-.nf-spot-item.is-active {
-  z-index: 30;
+/* Darken background cards when the front center preview opens (exact Netflix focus effect) */
+.nf-spotlight-viewport.has-preview .nf-spot-item:not(.is-active) {
+  filter: brightness(0.38);
+}
+
+.nf-stage-dimmer {
+  position: absolute;
+  inset: -1rem 0;
+  pointer-events: none;
+  z-index: 15;
+  background: radial-gradient(
+    ellipse 46% 80% at 50% 50%,
+    rgba(0, 0, 0, 0.32) 0%,
+    rgba(0, 0, 0, 0.56) 55%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+  opacity: 0;
+  transition: opacity 380ms ease;
+}
+
+.nf-spotlight-viewport.has-preview .nf-stage-dimmer {
   opacity: 1;
-  transform: translate(-50%, -53%) scale(1.1);
 }
 
 .nf-rank-wrap {
@@ -2074,140 +2084,55 @@ ol {
   display: flex;
   align-items: flex-end;
   width: 100%;
-  aspect-ratio: 1 / 1.04;
+  aspect-ratio: 1 / 1.02;
 }
 
 .nf-rank-svg {
   position: absolute;
-  left: -8%;
+  left: -6%;
   bottom: -2%;
   width: 52%;
   height: 92%;
   z-index: 0;
   pointer-events: none;
   overflow: visible;
-  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nf-rank-text {
   font-family: 'Bebas Neue', 'Impact', var(--font-display), sans-serif;
-  font-size: 224px;
+  font-size: 215px;
   font-weight: 400;
-  fill: #78716c;
-  stroke: none;
-  transition: fill 450ms ease;
-}
-
-.nf-spot-item.is-active .nf-rank-text {
-  fill: #141413;
+  fill: #0b0b0d;
+  stroke: #7a7a7a;
+  stroke-width: 4.5px;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
 }
 
 .nf-poster-card {
   position: relative;
   z-index: 1;
   margin-left: auto;
-  width: 72%;
+  width: 68%;
   aspect-ratio: 2 / 3;
   padding: 0;
-  border: 1px solid rgba(20, 20, 19, 0.16);
-  border-radius: 14px;
-  background: #141413;
-  box-shadow:
-    0 20px 38px -18px rgba(28, 25, 23, 0.34),
-    0 6px 14px -8px rgba(28, 25, 23, 0.16);
+  border: 0;
+  border-radius: 6px;
+  background: #181818;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
   overflow: hidden;
   cursor: pointer;
   display: block;
   text-align: left;
-  transition:
-    transform 0.28s var(--ease-out),
-    border-color 0.3s var(--ease-out),
-    box-shadow 0.35s var(--ease-out);
-}
-
-.nf-spot-item.is-active .nf-poster-card {
-  border-color: rgba(229, 9, 32, 0.78);
-  box-shadow:
-    0 32px 60px -16px rgba(20, 20, 19, 0.56),
-    0 0 0 1px rgba(229, 9, 32, 0.32);
+  transition: transform 0.25s var(--ease-out);
 }
 
 .nf-poster-card:hover {
-  border-color: #e50920;
-}
-
-.nf-spot-preview {
-  display: grid;
-  gap: 0.45rem;
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition: max-height 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease;
-}
-
-.nf-spot-item.is-active .nf-spot-preview {
-  max-height: 150px;
-  opacity: 1;
-}
-
-.nf-spot-desc {
-  font-family: var(--font-body);
-  font-size: 0.68rem;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.86);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.nf-spot-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.28rem;
-}
-
-.nf-spot-tag {
-  padding: 0.14rem 0.42rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  color: #f8fafc;
-  font-size: 0.56rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.nf-spot-item.is-active .nf-poster-badge {
-  background: #e50920;
-  border-color: #e50920;
-}
-
-.nf-spot-dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  margin-top: 1.15rem;
-}
-
-.nf-spot-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  border: 0;
-  padding: 0;
-  background: #c7c2b7;
-  cursor: pointer;
-  transition: width 260ms ease, background-color 220ms ease;
-}
-
-.nf-spot-dot.is-active {
-  width: 26px;
-  background: #e50920;
+  transform: scale(1.03);
 }
 
 .nf-poster-card:focus-visible {
-  outline: 2px solid #e50914;
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
 
@@ -2218,11 +2143,6 @@ ol {
   height: 100%;
   object-fit: cover;
   object-position: center 32%;
-  transition: transform 0.4s var(--ease-out);
-}
-
-.nf-poster-card:hover .nf-poster-img {
-  transform: scale(1.05);
 }
 
 .nf-poster-scrim {
@@ -2230,10 +2150,10 @@ ol {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(15, 23, 42, 0.04) 0%,
-    rgba(15, 23, 42, 0.16) 42%,
-    rgba(7, 11, 22, 0.88) 76%,
-    rgba(7, 11, 22, 0.96) 100%
+    rgba(0, 0, 0, 0.02) 0%,
+    rgba(0, 0, 0, 0.14) 44%,
+    rgba(0, 0, 0, 0.88) 80%,
+    rgba(0, 0, 0, 0.96) 100%
   );
   pointer-events: none;
 }
@@ -2242,56 +2162,177 @@ ol {
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  padding: 0.95rem 0.9rem 0.9rem;
+  padding: 0.65rem 0.55rem 0.6rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.45rem;
 }
 
-.nf-poster-kicker {
-  font-family: var(--font-body);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
-  line-height: 1.2;
-}
-
 .nf-poster-title {
   font-family: var(--font-display);
-  font-size: clamp(0.88rem, 1vw, 1.02rem);
+  font-size: clamp(0.76rem, 0.92vw, 0.94rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.18;
   color: #ffffff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
 
 .nf-poster-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  margin-top: 0.25rem;
-  padding: 0.38rem 0.78rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
+  width: 100%;
+  padding: 0.3rem 0.38rem;
+  border-radius: 3px;
+  border: 0;
+  background: #e50914;
   color: #ffffff;
   font-family: var(--font-body);
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-size: clamp(0.6rem, 0.66vw, 0.68rem);
+  font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1;
   white-space: nowrap;
-  transition: background-color 0.22s, border-color 0.22s, transform 0.22s;
 }
 
-.nf-poster-card:hover .nf-poster-badge {
+/* Exact Netflix Floating Front Preview Card at Center (Zero Borders, Deep Shadow) */
+.nf-center-preview {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 40;
+  width: min(calc(100% - 2rem), 410px);
+  border-radius: 8px;
+  border: 0;
+  background: #181818;
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.95),
+    0 14px 34px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -46%) scale(0.84);
+  transition:
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nf-center-preview.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.nf-cp-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0b0b0d;
+}
+
+.nf-cp-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+}
+
+.nf-cp-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.05) 18%,
+    rgba(24, 24, 24, 0.45) 68%,
+    #181818 100%
+  );
+}
+
+.nf-cp-title-wrap {
+  position: absolute;
+  left: 1.15rem;
+  right: 1.15rem;
+  bottom: 0.75rem;
+}
+
+.nf-cp-kicker {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 0.25rem;
+}
+
+.nf-cp-title-wrap h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+
+.nf-cp-body {
+  padding: 0.95rem 1.15rem 1.15rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.nf-cp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: #bcbcbc;
+}
+
+.nf-cp-chip {
+  font-weight: 600;
+  color: #e5e5e5;
+}
+
+.nf-cp-rank {
+  padding: 0.1rem 0.36rem;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 3px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.nf-cp-cat {
+  color: #a3a3a3;
+}
+
+.nf-spot-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 2.75rem;
+}
+
+.nf-spot-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  transition: width 260ms ease, background-color 220ms ease;
+}
+
+.nf-spot-dot.is-active {
+  width: 26px;
   background: #e50914;
-  border-color: #e50914;
 }
 
 /* Netflix Hover Expanded Preview Card */
@@ -2605,33 +2646,45 @@ ol {
   border-color: #e50914;
 }
 
-/* Responsive sizing for center-spotlight challenges carousel */
+/* Responsive sizing for Netflix Top-10 looping front-preview stage */
 @media (max-width: 1180px) {
   .nf-spotlight-stage {
-    height: 390px;
+    height: 310px;
   }
 
   .nf-spot-item {
-    width: 280px;
+    width: 225px;
     --step-x: 245px;
+  }
+
+  .nf-center-preview {
+    width: min(calc(100% - 2rem), 360px);
   }
 }
 
 @media (max-width: 640px) {
   .nf-spotlight-stage {
-    height: 355px;
+    height: 290px;
   }
 
   .nf-spot-item {
-    width: 242px;
+    width: 190px;
     --step-x: 205px;
+  }
+
+  .nf-center-preview {
+    width: min(calc(100% - 1.5rem), 330px);
+  }
+
+  .nf-spot-dots {
+    margin-top: 3.4rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .nf-spot-item,
-  .nf-rank-text,
-  .nf-spot-preview,
+  .nf-stage-dimmer,
+  .nf-center-preview,
   .nf-spot-dot {
     transition: none;
   }
