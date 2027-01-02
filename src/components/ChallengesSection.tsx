@@ -53,8 +53,7 @@ interface ChallengesSectionProps {
   onOpenContact?: (topic?: string) => void;
 }
 
-function NetflixRankNumber({ rank, idPrefix }: { rank: number; idPrefix: string }) {
-  const gradId = `nfRankGrad-${idPrefix}-${rank}`;
+function NetflixRankNumber({ rank }: { rank: number }) {
   return (
     <svg
       className="nf-rank-svg"
@@ -62,19 +61,11 @@ function NetflixRankNumber({ rank, idPrefix }: { rank: number; idPrefix: string 
       aria-hidden="true"
       focusable="false"
     >
-      <defs>
-        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#cbd5e1" />
-          <stop offset="55%" stopColor="#e2e8f0" />
-          <stop offset="100%" stopColor="#f1f5f9" />
-        </linearGradient>
-      </defs>
       <text
         x="50%"
         y="94%"
         textAnchor="middle"
         className="nf-rank-text"
-        fill={`url(#${gradId})`}
       >
         {rank}
       </text>
@@ -177,7 +168,7 @@ export function ChallengesSection({ onOpenContact }: ChallengesSectionProps) {
                 return (
                   <li key={`${dupIndex}-${item.id}`} className="nf-item">
                     <div className="nf-rank-wrap">
-                      <NetflixRankNumber rank={rank} idPrefix={String(dupIndex)} />
+                      <NetflixRankNumber rank={rank} />
 
                       <button
                         type="button"
